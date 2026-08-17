@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Create Emergency Alert";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2>Create Emergency Alert</h2>
+
+                <a asp-controller="Admin"
+                   asp-action="EmergencyAlerts"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </div>
+
+            <div class="card shadow-sm border-danger">
+
+                <div class="card-body">
+
+                    <div class="alert alert-danger">
+                        <strong>Emergency Alert</strong>
+                        <br />
+                        This message will be shown to residents as an urgent alert.
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Admin"
+                          asp-action="CreateEmergencyAlert"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Alert Title
+                            </label>
+
+                            <input type="text"
+                                   name="title"
+                                   class="form-control"
+                                   placeholder="e.g. Water Supply Emergency"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Alert Message
+                            </label>
+
+                            <textarea name="message"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Enter the emergency information..."
+                                      required></textarea>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Publish Alert
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

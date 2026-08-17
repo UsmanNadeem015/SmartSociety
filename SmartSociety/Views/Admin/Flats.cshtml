@@ -1,0 +1,132 @@
+﻿@* Delete Error *@
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@model IEnumerable<SmartSociety.Models.Flat>
+
+@{
+    ViewData["Title"] = "Manage Flats";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Manage Flats</h2>
+            <p class="text-muted">
+                View and manage society flats.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="Admin"
+               asp-action="CreateFlat"
+               class="btn btn-primary">
+                Add Flat
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No flats have been added yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Flat ID</th>
+                                <th>Block</th>
+                                <th>Flat Number</th>
+                                <th>Occupancy Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var flat in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @flat.FlatId
+                                    </td>
+
+                                    <td>
+                                        @flat.BlockName
+                                    </td>
+
+                                    <td>
+                                        @flat.FlatNumber
+                                    </td>
+
+                                    <td>
+                                        @flat.OccupancyType
+                                    </td>
+
+                                    <td>
+                                        @* Edit Btn *@
+                                        <a asp-controller="Admin"
+                                           asp-action="EditFlat"
+                                           asp-route-id="@flat.FlatId"
+                                           class="btn btn-sm btn-primary">
+                                            Edit
+                                        </a>
+                                        @* Delete Btn *@
+                                        <form asp-controller="Admin"
+                                              asp-action="DeleteFlat"
+                                              asp-route-id="@flat.FlatId"
+                                              method="post"
+                                              class="d-inline">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Are you sure you want to delete this flat?');">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

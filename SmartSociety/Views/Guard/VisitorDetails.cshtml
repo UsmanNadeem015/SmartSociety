@@ -1,0 +1,159 @@
+﻿@model SmartSociety.Models.Visitor
+
+@{
+    ViewData["Title"] = "Visitor Details";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+                        <h2>Visitor Verified</h2>
+
+                        <span class="badge bg-success">
+                            Valid Gate Pass
+                        </span>
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Visitor Name
+                        </div>
+
+                        <div class="col-sm-7">
+                            @Model.VisitorName
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Phone Number
+                        </div>
+
+                        <div class="col-sm-7">
+                            @Model.Phone
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Vehicle Number
+                        </div>
+
+                        <div class="col-sm-7">
+                            @(string.IsNullOrWhiteSpace(Model.VehicleNumber)
+                                ? "N/A"
+                                : Model.VehicleNumber)
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Flat
+                        </div>
+
+                        <div class="col-sm-7">
+
+                            @if (Model.Flat != null)
+                            {
+                                @($"{Model.Flat.BlockName} - {Model.Flat.FlatNumber}")
+                            }
+                            else
+                            {
+                                <span>N/A</span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Gate Pass Code
+                        </div>
+
+                        <div class="col-sm-7">
+                            <strong>@Model.GatePassCode</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-sm-5 fw-bold">
+                            Valid From
+                        </div>
+
+                        <div class="col-sm-7">
+                            @Model.ValidFrom.ToString("dd MMM yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-4">
+
+                        <div class="col-sm-5 fw-bold">
+                            Valid Until
+                        </div>
+
+                        <div class="col-sm-7">
+                            @Model.ValidUntil.ToString("dd MMM yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                    <div class="alert alert-success text-center">
+                        This visitor pass is valid.
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+
+                        <form asp-controller="Guard"
+                              asp-action="AllowEntry"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="visitorId"
+                                   value="@Model.VisitorId" />
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Allow Entry
+                            </button>
+
+                        </form>
+
+                        <a asp-controller="Guard"
+                           asp-action="VerifyVisitor"
+                           class="btn btn-secondary">
+                            Verify Another
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

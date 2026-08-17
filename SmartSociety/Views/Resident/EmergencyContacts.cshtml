@@ -1,0 +1,74 @@
+﻿@model List<SmartSociety.Models.EmergencyContact>
+
+@{
+    ViewData["Title"] = "Emergency Contacts";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Emergency Contacts</h2>
+
+            <p class="text-muted">
+                Important emergency contact numbers.
+            </p>
+        </div>
+
+        <a asp-controller="Resident"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No emergency contacts are currently available.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var contact in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                @contact.Name
+                            </h5>
+
+                            @if (!string.IsNullOrWhiteSpace(contact.Description))
+                            {
+                                <p class="text-muted">
+                                    @contact.Description
+                                </p>
+                            }
+
+                            <a href="tel:@contact.PhoneNumber"
+                               class="btn btn-danger w-100">
+
+                                <i class="fas fa-phone-alt"></i>
+                                @contact.PhoneNumber
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Create Poll";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h2>Create Poll</h2>
+
+                    <p class="text-muted">
+                        Create a question and provide voting options.
+                    </p>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Admin"
+                          asp-action="CreatePoll"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Question
+                            </label>
+
+                            <input type="text"
+                                   name="question"
+                                   class="form-control"
+                                   placeholder="e.g. Should we add CCTV cameras?"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Options
+                            </label>
+
+                            <input type="text"
+                                   name="options"
+                                   class="form-control"
+                                   placeholder="Yes, No"
+                                   required />
+
+                            <small class="text-muted">
+                                Separate options using commas.
+                            </small>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Create Poll
+                        </button>
+
+                        <a asp-controller="Admin"
+                           asp-action="Polls"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

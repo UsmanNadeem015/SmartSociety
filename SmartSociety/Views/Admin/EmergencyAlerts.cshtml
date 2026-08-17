@@ -1,0 +1,111 @@
+﻿@model List<SmartSociety.Models.EmergencyAlert>
+
+@{
+    ViewData["Title"] = "Emergency Alerts";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Emergency Alerts</h2>
+
+            <p class="text-muted">
+                Create and manage urgent society alerts.
+            </p>
+        </div>
+
+        <div>
+
+            <a asp-controller="Admin"
+               asp-action="CreateEmergencyAlert"
+               class="btn btn-danger">
+                Create Alert
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No emergency alerts have been created yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Message</th>
+                                <th>Created</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var alert in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @alert.Title
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @alert.Message
+                                    </td>
+
+                                    <td>
+                                        @alert.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+                                    </td>
+
+                                    <td>
+                                        @if (alert.IsActive)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

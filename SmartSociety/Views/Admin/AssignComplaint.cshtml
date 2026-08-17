@@ -1,0 +1,97 @@
+﻿@model SmartSociety.Models.Complaint
+
+@{
+    ViewData["Title"] = "Assign Complaint";
+    var staff = ViewBag.Staff as List<SmartSociety.Models.ApplicationUser>;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-body p-4">
+
+                    <h2>Assign Complaint</h2>
+
+                    <hr />
+
+                    <p>
+                        <strong>Complaint ID:</strong>
+                        @Model.ComplaintId
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        @Model.Category
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        @Model.Description
+                    </p>
+
+                    <form asp-controller="Admin"
+                          asp-action="AssignComplaint"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="complaintId"
+                               value="@Model.ComplaintId" />
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Maintenance Staff
+                            </label>
+
+                            <select name="assignedStaffId"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    -- Select Staff --
+                                </option>
+
+                                @if (staff != null)
+                                {
+                                    foreach (var member in staff)
+                                    {
+                                        <option value="@member.Id">
+                                            @member.FullName
+                                            (@member.Email)
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Assign Complaint
+                        </button>
+
+                        <a asp-controller="Admin"
+                           asp-action="Complaints"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

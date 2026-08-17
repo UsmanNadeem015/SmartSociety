@@ -1,0 +1,132 @@
+﻿@model IEnumerable<SmartSociety.Models.MaintenanceBill>
+
+@{
+    ViewData["Title"] = "Maintenance Bills";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Maintenance Bills</h2>
+            <p class="text-muted">
+                Manage maintenance bills for society flats.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="Admin"
+               asp-action="CreateMaintenanceBill"
+               class="btn btn-primary">
+                Create Bill
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No maintenance bills have been created yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Bill ID</th>
+                                <th>Flat</th>
+                                <th>Amount Due</th>
+                                <th>Due Date</th>
+                                <th>Water</th>
+                                <th>Security</th>
+                                <th>Repair</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var bill in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @bill.BillId
+                                    </td>
+
+                                    <td>
+                                        @if (bill.Flat != null)
+                                        {
+                                            @bill.Flat.BlockName
+                                            @: -
+                                            @bill.Flat.FlatNumber
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @bill.AmountDue.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @bill.DueDate.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @bill.WaterCharges.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @bill.SecurityCharges.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @bill.RepairCharges.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @bill.PaymentStatus
+                                    </td>
+
+                                    <td>
+                                        <a asp-controller="Admin"
+                                           asp-action="EditMaintenanceBill"
+                                           asp-route-id="@bill.BillId"
+                                           class="btn btn-sm btn-primary">
+                                            Edit
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

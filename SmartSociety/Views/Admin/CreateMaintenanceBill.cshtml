@@ -1,0 +1,209 @@
+﻿@{
+    ViewData["Title"] = "Create Maintenance Bill";
+
+    var flats = ViewBag.Flats
+        as List<SmartSociety.Models.Flat>;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="mb-4">
+                        Create Maintenance Bill
+                    </h2>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Admin"
+                          asp-action="CreateMaintenanceBill"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Flat
+                            </label>
+
+                            <select name="flatId"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Select a flat
+                                </option>
+
+                                @if (flats != null)
+                                {
+                                    foreach (var flat in flats)
+                                    {
+                                        <option value="@flat.FlatId">
+                                            @flat.BlockName - @flat.FlatNumber
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>                   
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Due Date
+                            </label>
+
+                            <input type="date"
+                                   name="dueDate"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Water Charges
+                                </label>
+
+                                <input type="number"
+                                       name="waterCharges"
+                                       class="form-control"
+                                       step="0.01"
+                                       min="0"
+                                       value="0" />
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Security Charges
+                                </label>
+
+                                <input type="number"
+                                       name="securityCharges"
+                                       class="form-control"
+                                       step="0.01"
+                                       min="0"
+                                       value="0" />
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Repair Charges
+                                </label>
+
+                                <input type="number"
+                                       name="repairCharges"
+                                       class="form-control"
+                                       step="0.01"
+                                       min="0"
+                                       value="0" />
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-4 mb-3">
+                                    ...
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    ...
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    ...
+                                </div>
+
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">
+                                    Total Amount Due
+                                </label>
+
+                                <div class="form-control bg-light fs-5 fw-bold">
+                                    <span id="totalAmount">0.00</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Create Bill
+                            </button>
+
+                            <a asp-controller="Admin"
+                               asp-action="MaintenanceBills"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@* Calculates Total Amout Of Charges *@
+<script>
+    function calculateTotal() {
+        const water = parseFloat(
+            document.querySelector('[name="waterCharges"]').value
+        ) || 0;
+
+        const security = parseFloat(
+            document.querySelector('[name="securityCharges"]').value
+        ) || 0;
+
+        const repair = parseFloat(
+            document.querySelector('[name="repairCharges"]').value
+        ) || 0;
+
+        const total = water + security + repair;
+
+        document.getElementById("totalAmount").textContent =
+            total.toFixed(2);
+    }
+
+    document.querySelector('[name="waterCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    document.querySelector('[name="securityCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    document.querySelector('[name="repairCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    calculateTotal();
+</script>

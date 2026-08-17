@@ -1,0 +1,162 @@
+﻿@model List<SmartSociety.Models.EmergencyContact>
+
+@{
+    ViewData["Title"] = "Emergency Contacts";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Emergency Contacts</h2>
+
+            <p class="text-muted">
+                Manage emergency contact information.
+            </p>
+        </div>
+
+        <div>
+
+            <a asp-controller="Admin"
+               asp-action="CreateEmergencyContact"
+               class="btn btn-primary">
+                Add Contact
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No emergency contacts have been added yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var contact in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @contact.Name
+                                    </td>
+
+                                    <td>
+                                        @contact.PhoneNumber
+                                    </td>
+
+                                    <td>
+                                        @(contact.Description ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @if (contact.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="EditEmergencyContact"
+                                           asp-route-id="@contact.EmergencyContactId"
+                                           class="btn btn-sm btn-primary">
+                                            Edit
+                                        </a>
+
+                                        <form asp-controller="Admin"
+                                              asp-action="ToggleEmergencyContact"
+                                              asp-route-id="@contact.EmergencyContactId"
+                                              method="post"
+                                              class="d-inline">
+
+                                            @Html.AntiForgeryToken()
+
+                                            @if (contact.IsActive)
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-warning">
+                                                    Deactivate
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-success">
+                                                    Activate
+                                                </button>
+                                            }
+
+                                        </form>
+
+                                        <form asp-controller="Admin"
+                                              asp-action="DeleteEmergencyContact"
+                                              asp-route-id="@contact.EmergencyContactId"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to delete this contact?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

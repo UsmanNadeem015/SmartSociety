@@ -1,0 +1,83 @@
+﻿@model SmartSociety.Models.Resident?
+
+@{
+    ViewData["Title"] = "My Flat";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>My Flat</h2>
+            <p class="text-muted">
+                View your flat information.
+            </p>
+        </div>
+
+        <a asp-controller="Resident"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    @if (Model == null || Model.Flat == null)
+    {
+        <div class="alert alert-warning">
+            No flat has been assigned to your account yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="mb-4">
+                    Flat Information
+                </h4>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-bold">
+                        Block
+                    </div>
+
+                    <div class="col-md-8">
+                        @Model.Flat.BlockName
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-bold">
+                        Flat Number
+                    </div>
+
+                    <div class="col-md-8">
+                        @Model.Flat.FlatNumber
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 fw-bold">
+                        Occupancy Type
+                    </div>
+
+                    <div class="col-md-8">
+                        @Model.Flat.OccupancyType
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

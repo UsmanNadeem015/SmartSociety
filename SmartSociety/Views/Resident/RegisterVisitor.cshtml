@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Register Visitor";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="mb-4">
+                        Register Visitor
+                    </h2>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Resident"
+                          asp-action="RegisterVisitor"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Visitor Name
+                            </label>
+
+                            <input type="text"
+                                   name="visitorName"
+                                   class="form-control"
+                                   placeholder="Enter visitor name"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter visitor phone number"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Vehicle Number
+                            </label>
+
+                            <input type="text"
+                                   name="vehicleNumber"
+                                   class="form-control"
+                                   placeholder="Optional" />
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Valid From
+                                </label>
+
+                                <input type="datetime-local"
+                                       name="validFrom"
+                                       class="form-control"
+                                       required />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Valid Until
+                                </label>
+
+                                <input type="datetime-local"
+                                       name="validUntil"
+                                       class="form-control"
+                                       required />
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Register Visitor
+                            </button>
+
+                            <a asp-controller="Resident"
+                               asp-action="Visitors"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

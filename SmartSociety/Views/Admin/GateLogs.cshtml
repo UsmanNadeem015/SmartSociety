@@ -1,0 +1,165 @@
+﻿@model IEnumerable<SmartSociety.Models.GateLog>
+
+@{
+    ViewData["Title"] = "Gate Logs";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Gate Logs</h2>
+
+            <p class="text-muted">
+                View all visitor entry and exit records.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center p-4">
+
+                    <h5>No Gate Logs</h5>
+
+                    <p class="text-muted">
+                        No visitor entry records have been created yet.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>Visitor</th>
+                                <th>Phone</th>
+                                <th>Vehicle</th>
+                                <th>Flat</th>
+                                <th>Guard</th>
+                                <th>Entry Time</th>
+                                <th>Exit Time</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var log in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @log.Visitor?.VisitorName
+                                    </td>
+
+                                    <td>
+                                        @log.Visitor?.Phone
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(log.Visitor?.VehicleNumber)
+                                            ? "N/A"
+                                            : log.Visitor.VehicleNumber)
+                                    </td>
+
+                                    <td>
+                                        @if (log.Visitor?.Flat != null)
+                                        {
+                                            @($"{log.Visitor.Flat.BlockName} - {log.Visitor.Flat.FlatNumber}")
+                                        }
+                                        else
+                                        {
+                                            <span>N/A</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @log.Guard?.FullName
+                                    </td>
+
+                                    <td>
+                                        @log.EntryTime.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @if (log.ExitTime.HasValue)
+                                        {
+                                            @log.ExitTime.Value.ToString("dd MMM yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Still inside
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (log.Status == "Entered")
+                                        {
+                                            <span class="badge bg-success">
+                                                Entered
+                                            </span>
+                                        }
+                                        else if (log.Status == "Exited")
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Exited
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">
+                                                @log.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

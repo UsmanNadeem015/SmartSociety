@@ -1,0 +1,78 @@
+﻿@model List<SmartSociety.Models.Amenity>
+
+@{
+    ViewData["Title"] = "Amenities";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Society Amenities</h2>
+
+            <p class="text-muted">
+                View and book available society amenities.
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Resident"
+               asp-action="MyBookings"
+               class="btn btn-primary">
+                My Bookings
+            </a>
+
+            <a asp-controller="Resident"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No amenities are currently available.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var amenity in Model)
+            {
+                <div class="col-md-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">
+                                @amenity.Name
+                            </h4>
+
+                            <p class="text-muted">
+                                @amenity.Description
+                            </p>
+
+                            <a asp-controller="Resident"
+                               asp-action="BookAmenity"
+                               asp-route-id="@amenity.AmenityId"
+                               class="btn btn-primary">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

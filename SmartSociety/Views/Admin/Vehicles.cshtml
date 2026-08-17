@@ -1,0 +1,116 @@
+﻿@model List<SmartSociety.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Resident Vehicles";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Resident Vehicles</h2>
+
+            <p class="text-muted">
+                View vehicles registered by residents.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No vehicles have been registered yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Resident</th>
+                                <th>Flat</th>
+                                <th>Vehicle Type</th>
+                                <th>Make</th>
+                                <th>Model</th>
+                                <th>Registration</th>
+                                <th>Color</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var vehicle in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @(vehicle.Resident?.User?.FullName ?? "Unknown")
+                                    </td>
+
+                                    <td>
+                                        @if (vehicle.Resident?.Flat != null)
+                                        {
+                                            @vehicle.Resident.Flat.BlockName
+                                            <span> - </span>
+                                            @vehicle.Resident.Flat.FlatNumber
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Not Assigned
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @vehicle.VehicleType
+                                    </td>
+
+                                    <td>
+                                        @vehicle.Make
+                                    </td>
+
+                                    <td>
+                                        @vehicle.Model
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @vehicle.RegistrationNumber
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @(vehicle.Color ?? "Not specified")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,174 @@
+﻿@model IEnumerable<SmartSociety.Models.GateLog>
+
+@{
+    ViewData["Title"] = "Gate Logs";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Gate Logs</h2>
+            <p class="text-muted">
+                View visitor entry records.
+            </p>
+        </div>
+
+        <a asp-controller="Guard"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center p-4">
+
+                    <h5>No Gate Logs</h5>
+
+                    <p class="text-muted">
+                        No visitor entries have been recorded yet.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>Visitor</th>
+                                <th>Phone</th>
+                                <th>Gate Pass</th>
+                                <th>Guard</th>
+                                <th>Entry Time</th>
+                                <th>Exit Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var log in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @log.Visitor?.VisitorName
+                                    </td>
+
+                                    <td>
+                                        @log.Visitor?.Phone
+                                    </td>
+
+                                    <td>
+                                        @log.Visitor?.GatePassCode
+                                    </td>
+
+                                    <td>
+                                        @log.Guard?.FullName
+                                    </td>
+
+                                    <td>
+                                        @log.EntryTime.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @if (log.ExitTime.HasValue)
+                                        {
+                                            @log.ExitTime.Value.ToString("dd MMM yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Still inside
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (log.Status == "Entered")
+                                        {
+                                            <span class="badge bg-success">
+                                                Entered
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @log.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        @if (log.Status == "Entered" && !log.ExitTime.HasValue)
+                                        {
+                                            <form asp-controller="Guard"
+                                                  asp-action="MarkExit"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="gateLogId"
+                                                       value="@log.GateLogId" />
+
+                                                <button type="submit"
+                                                        class="btn btn-warning btn-sm">
+                                                    Mark Exit
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Completed
+                                            </span>
+                                        }
+
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

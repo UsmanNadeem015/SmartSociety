@@ -1,0 +1,144 @@
+﻿@model List<SmartSociety.Models.Poll>
+
+@{
+    ViewData["Title"] = "Polls";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Polls</h2>
+
+            <p class="text-muted">
+                Create and manage society polls.
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Admin"
+               asp-action="CreatePoll"
+               class="btn btn-primary">
+                Create Poll
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No polls have been created yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Options</th>
+                                <th>Created</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var poll in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @poll.Question
+                                    </td>
+
+                                    <td>
+                                        @poll.Options
+                                    </td>
+
+                                    <td>
+                                        @poll.CreatedAt.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (poll.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Closed
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        <form asp-controller="Admin"
+                                              asp-action="TogglePoll"
+                                              asp-route-id="@poll.PollId"
+                                              method="post"
+                                              class="d-inline">
+
+                                            @Html.AntiForgeryToken()
+
+                                            @if (poll.IsActive)
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-danger">
+                                                    Close Poll
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-success">
+                                                    Activate Poll
+                                                </button>
+                                            }
+
+                                        </form>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="PollResults"
+                                           asp-route-id="@poll.PollId"
+                                           class="btn btn-sm btn-info">
+                                            Results
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

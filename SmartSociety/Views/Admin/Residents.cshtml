@@ -1,0 +1,117 @@
+﻿@model IEnumerable<SmartSociety.Models.Resident>
+
+@{
+    ViewData["Title"] = "Manage Residents";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Manage Residents</h2>
+            <p class="text-muted">
+                View registered residents and their assigned flats.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No residents have been registered yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Resident</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Flat</th>
+                                <th>Resident Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var resident in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @(resident.User?.UserName ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(resident.User?.Email ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrEmpty(resident.PhoneNumber)
+                                            ? "Not provided"
+                                            : resident.PhoneNumber)
+                                    </td>
+
+                                    <td>
+                                        @if (resident.Flat != null)
+                                        {
+                                            @resident.Flat.BlockName
+                                            @: -
+                                            @resident.Flat.FlatNumber
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">
+                                                Not Assigned
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @resident.ResidentType
+                                    </td>
+
+                                    <td>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="AssignFlat"
+                                           asp-route-id="@resident.ResidentId"
+                                           class="btn btn-sm btn-primary">
+                                            Assign Flat
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

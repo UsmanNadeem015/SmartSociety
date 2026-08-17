@@ -1,0 +1,160 @@
+﻿@{
+    ViewData["Title"] = "Guard Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="mb-4">
+        <h2>Guard Dashboard</h2>
+
+        <p class="text-muted">
+            Manage visitor entry and exit at the society gate.
+        </p>
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Visitors
+                    </h6>
+
+                    <h2>
+                        @ViewBag.TotalVisitors
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Currently Inside
+                    </h6>
+
+                    <h2>
+                        @ViewBag.ActiveVisitors
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Today's Entries
+                    </h6>
+
+                    <h2>
+                        @ViewBag.TodayEntries
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Actions -->
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4>Verify Visitor</h4>
+
+                    <p class="text-muted">
+                        Check a visitor's gate pass before allowing entry.
+                    </p>
+
+                    <a asp-controller="Guard"
+                       asp-action="VerifyVisitor"
+                       class="btn btn-primary">
+                        Verify Visitor
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h4>Gate Logs</h4>
+
+                    <p class="text-muted">
+                        View visitor entries and record visitor exits.
+                    </p>
+
+                    <a asp-controller="Guard"
+                       asp-action="GateLogs"
+                       class="btn btn-secondary">
+                        View Gate Logs
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <div class="mt-3">
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,210 @@
+﻿@model SmartSociety.Models.MaintenanceBill
+
+@{
+    ViewData["Title"] = "Edit Maintenance Bill";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body p-4">
+
+            <h2 class="mb-4">
+                Edit Maintenance Bill
+            </h2>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Admin"
+                  asp-action="EditMaintenanceBill"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="billId"
+                       value="@Model.BillId" />
+
+                <!-- Flat -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Flat
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@Model.Flat?.BlockName - @Model.Flat?.FlatNumber"
+                           readonly />
+
+                </div>
+
+                <!-- Due Date -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Due Date
+                    </label>
+
+                    <input type="date"
+                           name="dueDate"
+                           class="form-control"
+                           value="@Model.DueDate.ToString("yyyy-MM-dd")"
+                           required />
+
+                </div>
+
+                <!-- Charges -->
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Outstanding Water Charges
+                        </label>
+
+                        <input type="number"
+                               name="waterCharges"
+                               class="form-control"
+                               value="@Model.WaterCharges"
+                               min="0"
+                               step="0.01"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Outstanding Security Charges
+                        </label>
+
+                        <input type="number"
+                               name="securityCharges"
+                               class="form-control"
+                               value="@Model.SecurityCharges"
+                               min="0"
+                               step="0.01"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Outstanding Repair Charges
+                        </label>
+
+                        <input type="number"
+                               name="repairCharges"
+                               class="form-control"
+                               value="@Model.RepairCharges"
+                               min="0"
+                               step="0.01"
+                               required />
+
+                    </div>
+
+                </div>
+
+                <!-- Total -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        Remaining Amount Due
+                    </label>
+
+                    <div class="form-control bg-light fs-5 fw-bold">
+                        <span id="totalAmount">0.00</span>
+                    </div>
+
+                </div>
+
+                <!-- Status -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Payment Status
+                    </label>
+
+                    <select name="paymentStatus"
+                            class="form-select"
+                            required>
+
+                        <option value="Pending"
+                                selected="@(Model.PaymentStatus == "Pending")">
+                            Pending
+                        </option>
+
+                        <option value="Partially Paid"
+                                selected="@(Model.PaymentStatus == "Partially Paid")">
+                            Partially Paid
+                        </option>
+
+                        <option value="Paid"
+                                selected="@(Model.PaymentStatus == "Paid")">
+                            Paid
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Buttons -->
+                <button type="submit"
+                        class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="MaintenanceBills"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function calculateTotal() {
+
+        const water =
+            parseFloat(document.querySelector('[name="waterCharges"]').value) || 0;
+
+        const security =
+            parseFloat(document.querySelector('[name="securityCharges"]').value) || 0;
+
+        const repair =
+            parseFloat(document.querySelector('[name="repairCharges"]').value) || 0;
+
+        const total = water + security + repair;
+
+        document.getElementById("totalAmount").textContent =
+            total.toFixed(2);
+    }
+
+    document.querySelector('[name="waterCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    document.querySelector('[name="securityCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    document.querySelector('[name="repairCharges"]')
+        .addEventListener("input", calculateTotal);
+
+    calculateTotal();
+
+</script>

@@ -1,0 +1,170 @@
+﻿@model SmartSociety.Models.MaintenanceBill
+
+@{
+    ViewData["Title"] = "Bill Details";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Maintenance Bill</h2>
+            <p class="text-muted">
+                Detailed information about your bill.
+            </p>
+        </div>
+
+        <a asp-controller="Resident"
+           asp-action="MaintenanceBills"
+           class="btn btn-secondary">
+            Back to Bills
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                Bill #@Model.BillId
+            </h4>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <strong>Amount Due</strong>
+                </div>
+
+                <div class="col-md-6">
+                    @Model.AmountDue.ToString("N2")
+                </div>
+
+            </div>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <strong>Due Date</strong>
+                </div>
+
+                <div class="col-md-6">
+                    @Model.DueDate.ToString("dd MMM yyyy")
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 class="mb-3">
+                Charges Breakdown
+            </h5>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    Water Charges
+                </div>
+
+                <div class="col-md-6">
+                    @Model.WaterCharges.ToString("N2")
+                </div>
+
+            </div>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    Security Charges
+                </div>
+
+                <div class="col-md-6">
+                    @Model.SecurityCharges.ToString("N2")
+                </div>
+
+            </div>
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    Repair Charges
+                </div>
+
+                <div class="col-md-6">
+                    @Model.RepairCharges.ToString("N2")
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <strong>Total Amount</strong>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>
+                        @Model.AmountDue.ToString("N2")
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+                    <strong>Payment Status</strong>
+                </div>
+
+                <div class="col-md-6">
+
+                    @if (Model.PaymentStatus == "Paid")
+                    {
+                        <span class="badge bg-success">
+                            Paid
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+                            @Model.PaymentStatus
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            @if (Model.PaymentStatus != "Paid")
+            {
+                <a asp-controller="Resident"
+                   asp-action="PayBill"
+                   asp-route-id="@Model.BillId"
+                   class="btn btn-success">
+
+                    <i class="fas fa-credit-card"></i>
+                    Pay Bill
+
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Resident"
+                   asp-action="PaymentSuccess"
+                   asp-route-id="@Model.BillId"
+                   class="btn btn-primary">
+
+                    <i class="fas fa-receipt"></i>
+                    View Payment Receipt
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>

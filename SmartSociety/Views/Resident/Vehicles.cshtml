@@ -1,0 +1,111 @@
+﻿@model List<SmartSociety.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "My Vehicles";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>My Vehicles</h2>
+
+            <p class="text-muted">
+                Manage your registered vehicles.
+            </p>
+        </div>
+
+        <div>
+
+            <a asp-controller="Resident"
+               asp-action="AddVehicle"
+               class="btn btn-primary">
+                Add Vehicle
+            </a>
+
+            <a asp-controller="Resident"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You have not registered any vehicles yet.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var vehicle in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                @vehicle.Make @vehicle.Model
+                            </h5>
+
+                            <p class="mb-1">
+                                <strong>Type:</strong>
+                                @vehicle.VehicleType
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Registration:</strong>
+                                @vehicle.RegistrationNumber
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Color:</strong>
+                                @(vehicle.Color ?? "Not specified")
+                            </p>
+
+                            <div>
+
+                                <a asp-controller="Resident"
+                                   asp-action="EditVehicle"
+                                   asp-route-id="@vehicle.VehicleId"
+                                   class="btn btn-sm btn-primary">
+                                    Edit
+                                </a>
+
+                                <form asp-controller="Resident"
+                                      asp-action="DeleteVehicle"
+                                      asp-route-id="@vehicle.VehicleId"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this vehicle?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

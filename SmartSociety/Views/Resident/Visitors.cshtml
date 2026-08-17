@@ -1,0 +1,131 @@
+﻿@model IEnumerable<SmartSociety.Models.Visitor>
+
+@{
+    ViewData["Title"] = "Visitors";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>My Visitors</h2>
+            <p class="text-muted">
+                View visitors registered for your flat.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="Resident"
+               asp-action="RegisterVisitor"
+               class="btn btn-primary">
+                Register Visitor
+            </a>
+
+            <a asp-controller="Resident"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You have no registered visitors.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Visitor Name</th>
+                                <th>Phone</th>
+                                <th>Vehicle Number</th>
+                                <th>Gate Pass</th>
+                                <th>Valid From</th>
+                                <th>Valid Until</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var visitor in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @visitor.VisitorName
+                                    </td>
+
+                                    <td>
+                                        @visitor.Phone
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrEmpty(visitor.VehicleNumber)
+                                            ? "N/A"
+                                            : visitor.VehicleNumber)
+                                    </td>
+
+                                    <td>
+                                        @visitor.GatePassCode
+                                    </td>
+
+                                    <td>
+                                        @visitor.ValidFrom.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @visitor.ValidUntil.ToString("dd MMM yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @if (visitor.IsUsed)
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Used
+                                            </span>
+                                        }
+                                        else if (DateTime.Now > visitor.ValidUntil)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Expired
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,238 @@
+﻿@model List<SmartSociety.Models.Complaint>
+
+@{
+    ViewData["Title"] = "Assigned Complaints";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Assigned Complaints</h2>
+
+            <p class="text-muted">
+                Complaints assigned to you.
+            </p>
+        </div>
+
+        <a asp-controller="Maintenance"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No complaints have been assigned to you.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Resident</th>
+                                <th>Flat</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Photo</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var complaint in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @complaint.ComplaintId
+                                    </td>
+
+                                    <td>
+                                        @(complaint.Resident?.User?.FullName ?? "Unknown")
+                                    </td>
+
+                                    <td>
+                                        @if (complaint.Resident?.Flat != null)
+                                        {
+                                            <span>
+                                                @complaint.Resident.Flat.BlockName -
+                                                @complaint.Resident.Flat.FlatNumber
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Not Assigned
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @complaint.Category
+                                    </td>
+
+                                    <td>
+                                        @complaint.Description
+                                    </td>
+
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(complaint.PhotoPath))
+                                        {
+                                            <img src="@complaint.PhotoPath"
+                                                 alt="Complaint Photo"
+                                                 class="complaint-thumbnail"
+                                                 onclick="openComplaintImage('@complaint.PhotoPath')" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No photo</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @complaint.CreatedAt.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <form asp-controller="Maintenance"
+                                              asp-action="UpdateComplaintStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="complaintId"
+                                                   value="@complaint.ComplaintId" />
+
+                                            <select name="status"
+                                                    class="form-select form-select-sm"
+                                                    onchange="this.form.submit()">
+
+                                                <option value="Pending"
+                                                        selected="@(complaint.Status == "Pending")">
+                                                    Pending
+                                                </option>
+
+                                                <option value="In Progress"
+                                                        selected="@(complaint.Status == "In Progress")">
+                                                    In Progress
+                                                </option>
+
+                                                <option value="Resolved"
+                                                        selected="@(complaint.Status == "Resolved")">
+                                                    Resolved
+                                                </option>
+
+                                            </select>
+
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<!-- Complaint Image Modal -->
+<div id="complaintImageModal"
+     class="complaint-image-modal"
+     onclick="closeComplaintImage()">
+
+    <span class="complaint-image-close">&times;</span>
+
+    <img id="complaintLargeImage"
+         class="complaint-large-image"
+         onclick="event.stopPropagation();" />
+
+</div>
+
+<style>
+
+    .complaint-thumbnail {
+        width: 100px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+        .complaint-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+    .complaint-image-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .complaint-large-image {
+        max-width: 90%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
+    .complaint-image-close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+</style>
+
+<script>
+
+    function openComplaintImage(imagePath) {
+
+        document.getElementById("complaintLargeImage").src = imagePath;
+
+        document.getElementById("complaintImageModal").style.display = "flex";
+    }
+
+    function closeComplaintImage() {
+
+        document.getElementById("complaintImageModal").style.display = "none";
+
+        document.getElementById("complaintLargeImage").src = "";
+    }
+
+</script>

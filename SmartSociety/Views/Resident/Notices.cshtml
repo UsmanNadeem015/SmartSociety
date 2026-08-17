@@ -1,0 +1,62 @@
+﻿@model List<SmartSociety.Models.Notice>
+
+@{
+    ViewData["Title"] = "Society Notices";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Society Notices</h2>
+
+            <p class="text-muted">
+                View the latest announcements from SmartSociety.
+            </p>
+        </div>
+
+        <a asp-controller="Resident"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            There are currently no published notices.
+        </div>
+    }
+    else
+    {
+        foreach (var notice in Model)
+        {
+            <div class="card shadow-sm mb-3">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        @notice.Title
+                    </h4>
+
+                    <p class="text-muted">
+                        Posted on
+                        @notice.CreatedAt.ToString("dd MMM yyyy")
+                    </p>
+
+                    <hr />
+
+                    <p class="card-text">
+                        @notice.Description
+                    </p>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

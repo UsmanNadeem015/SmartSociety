@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+
+        <div class="card shadow">
+            <div class="card-body p-4">
+
+                <h2 class="text-center mb-4">
+                    Create Account
+                </h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-controller="Account"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               name="fullName"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               name="phoneNumber"
+                               class="form-control"
+                               placeholder="Enter your phone number"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Resident Type
+                        </label>
+
+                        <select name="residentType"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select resident type
+                            </option>
+
+                            <option value="Owner">
+                                Owner
+                            </option>
+
+                            <option value="Tenant">
+                                Tenant
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required />
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Register
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    <span>Already have an account?</span>
+
+                    <a asp-controller="Account"
+                       asp-action="Login">
+                        Login
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

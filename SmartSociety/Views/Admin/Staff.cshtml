@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Staff Management";
+
+    var guards =
+        ViewBag.Guards as IList<SmartSociety.Models.ApplicationUser>;
+
+    var maintenanceStaff =
+        ViewBag.MaintenanceStaff as IList<SmartSociety.Models.ApplicationUser>;
+}
+
+@{
+    ViewData["Title"] = "Staff Management";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Staff Management</h2>
+
+            <p class="text-muted">
+                View guards and maintenance staff.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (guards != null)
+                        {
+                            foreach (var staff in guards)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @staff.FullName
+                                    </td>
+
+                                    <td>
+                                        @staff.Email
+                                    </td>
+
+                                    <td>
+                                        @(staff.PhoneNumber ?? "Not provided")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            Guard
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                        @if (maintenanceStaff != null)
+                        {
+                            foreach (var staff in maintenanceStaff)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @staff.FullName
+                                    </td>
+
+                                    <td>
+                                        @staff.Email
+                                    </td>
+
+                                    <td>
+                                        @(staff.PhoneNumber ?? "Not provided")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-success">
+                                            Maintenance Staff
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

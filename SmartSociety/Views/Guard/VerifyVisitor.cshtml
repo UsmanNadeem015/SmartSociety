@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Verify Visitor";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">
+                        Verify Visitor
+                    </h2>
+
+                    <p class="text-muted text-center">
+                        Enter the visitor's gate pass code to verify their entry.
+                    </p>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Guard"
+                          asp-action="VerifyVisitor"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Gate Pass Code
+                            </label>
+
+                            <input type="text"
+                                   name="gatePassCode"
+                                   class="form-control"
+                                   placeholder="Enter gate pass code"
+                                   required />
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Verify Visitor
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+
+                        <a asp-controller="Guard"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                            Back to Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

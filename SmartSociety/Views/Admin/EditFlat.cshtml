@@ -1,0 +1,120 @@
+﻿@model SmartSociety.Models.Flat
+
+@{
+    ViewData["Title"] = "Edit Flat";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="mb-4">
+                        Edit Flat
+                    </h2>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Admin"
+                          asp-action="EditFlat"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="flatId"
+                               value="@Model.FlatId" />
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Block Name
+                            </label>
+
+                            <input type="text"
+                                   name="blockName"
+                                   value="@Model.BlockName"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Flat Number
+                            </label>
+
+                            <input type="text"
+                                   name="flatNumber"
+                                   value="@Model.FlatNumber"
+                                   class="form-control"
+                                   required />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Occupancy Type
+                            </label>
+
+                            <select name="occupancyType"
+                                    class="form-select"
+                                    required>
+
+                                <option value="Owner"
+                                        selected="@(Model.OccupancyType == "Owner")">
+                                    Owner
+                                </option>
+
+                                <option value="Rented"
+                                        selected="@(Model.OccupancyType == "Rented")">
+                                    Rented
+                                </option>
+
+                                <option value="Vacant"
+                                        selected="@(Model.OccupancyType == "Vacant")">
+                                    Vacant
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Save Changes
+                            </button>
+
+                            <a asp-controller="Admin"
+                               asp-action="Flats"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

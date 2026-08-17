@@ -1,0 +1,162 @@
+﻿@model SmartSociety.Models.Poll
+
+@{
+    ViewData["Title"] = "Poll Results";
+
+    var votes = ViewBag.Votes
+        as List<SmartSociety.Models.PollVote>
+        ?? new List<SmartSociety.Models.PollVote>();
+
+    var options = Model.Options
+        .Split(',')
+        .Select(o => o.Trim())
+        .Where(o => !string.IsNullOrWhiteSpace(o))
+        .ToList();
+
+    var totalVotes = votes.Count;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Poll Results</h2>
+
+            <p class="text-muted">
+                @Model.Question
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Admin"
+               asp-action="Polls"
+               class="btn btn-secondary">
+                Back to Polls
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="btn btn-primary">
+                Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        @foreach (var option in options)
+        {
+            var count = votes.Count(v => v.SelectedOption == option);
+
+            var percentage = totalVotes > 0
+                ? (count * 100.0 / totalVotes)
+                : 0;
+
+            <div class="col-md-6 mb-3">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5>
+                            @option
+                        </h5>
+
+                        <h3>
+                            @count vote(s)
+                        </h3>
+
+                        <div class="progress mt-3">
+
+                            <div class="progress-bar"
+                                 role="progressbar"
+                                 style="width: @percentage%">
+                                @percentage.ToString("0.##")%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="card-body">
+
+            <h5>Total Votes</h5>
+
+            <h3>
+                @totalVotes
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-body">
+
+            <h5>Voters</h5>
+
+            @if (!votes.Any())
+            {
+                <p class="text-muted">
+                    No residents have voted yet.
+                </p>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>Resident</th>
+                                <th>Selected Option</th>
+                                <th>Voted At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var vote in votes)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @vote.Resident?.User?.FullName
+                                    </td>
+
+                                    <td>
+                                        @vote.SelectedOption
+                                    </td>
+
+                                    <td>
+                                        @vote.VotedAt.ToString("dd MMM yyyy hh:mm tt")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

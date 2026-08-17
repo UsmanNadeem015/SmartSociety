@@ -1,0 +1,132 @@
+﻿@model IEnumerable<SmartSociety.Models.Visitor>
+
+@{
+    ViewData["Title"] = "Visitors";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Visitors</h1>
+            <p class="text-muted">
+                View all registered visitors in the society.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Dashboard
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No visitors have been registered yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Visitor</th>
+                            <th>Phone</th>
+                            <th>Vehicle</th>
+                            <th>Flat</th>
+                            <th>Gate Pass</th>
+                            <th>Valid From</th>
+                            <th>Valid Until</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var visitor in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @visitor.VisitorName
+                                </td>
+
+                                <td>
+                                    @visitor.Phone
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(visitor.VehicleNumber)
+                                        ? "N/A"
+                                        : visitor.VehicleNumber)
+                                </td>
+
+                                <td>
+                                    @if (visitor.Flat != null)
+                                    {
+                                        <span>
+                                            @visitor.Flat.BlockName -
+                                            @visitor.Flat.FlatNumber
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span>N/A</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @visitor.GatePassCode
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @visitor.ValidFrom.ToString("dd MMM yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    @visitor.ValidUntil.ToString("dd MMM yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    @if (visitor.IsUsed)
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Used
+                                        </span>
+                                    }
+                                    else if (DateTime.Now > visitor.ValidUntil)
+                                    {
+                                        <span class="badge bg-danger">
+                                            Expired
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    }
+
+</div>

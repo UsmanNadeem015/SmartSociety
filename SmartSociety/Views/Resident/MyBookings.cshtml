@@ -1,0 +1,120 @@
+﻿@model List<SmartSociety.Models.AmenityBooking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>My Amenity Bookings</h2>
+
+            <p class="text-muted">
+                View your society amenity bookings.
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="Resident"
+               asp-action="Amenities"
+               class="btn btn-primary">
+                Book an Amenity
+            </a>
+
+            <a asp-controller="Resident"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You have no amenity bookings yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Amenity</th>
+                                <th>Date</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var booking in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @booking.Amenity?.Name
+                                    </td>
+
+                                    <td>
+                                        @booking.BookingDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @booking.StartTime.ToString(@"hh\:mm")
+                                    </td>
+
+                                    <td>
+                                        @booking.EndTime.ToString(@"hh\:mm")
+                                    </td>
+
+                                    <td>
+
+                                        @if (booking.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-success">
+                                                Confirmed
+                                            </span>
+                                        }
+                                        else if (booking.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Cancelled
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @booking.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
