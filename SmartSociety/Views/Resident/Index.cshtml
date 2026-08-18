@@ -1,42 +1,49 @@
 ﻿@{
     ViewData["Title"] = "Resident Dashboard";
-}
+    Layout = "_ResidentLayout";
 
-@* Alert *@
-@{
     var emergencyAlerts =
         ViewBag.EmergencyAlerts as List<SmartSociety.Models.EmergencyAlert>;
 }
 
+<!-- Emergency Alerts -->
 @if (emergencyAlerts != null && emergencyAlerts.Any())
 {
-    <div class="container-fluid mb-4">
+    <div class="mb-8 space-y-4">
 
         @foreach (var alert in emergencyAlerts)
         {
-            <div class="alert alert-danger shadow-sm"
-                 role="alert">
+            <div class="rounded-2xl border border-red-200 bg-red-50 p-5 shadow-sm">
 
-                <div class="d-flex align-items-start">
+                <div class="flex items-start gap-4">
 
-                    <div class="me-3">
-                        <i class="fas fa-exclamation-triangle fa-2x"></i>
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                        <i class="ri-alarm-warning-fill text-xl"></i>
                     </div>
 
-                    <div>
+                    <div class="flex-1">
 
-                        <h5 class="alert-heading mb-1">
-                            🚨 @alert.Title
-                        </h5>
+                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
-                        <p class="mb-1">
+                            <h2 class="mb-0 text-base font-bold text-red-900">
+                                @alert.Title
+                            </h2>
+
+                            <span class="inline-flex self-start items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500"></span>
+                                Emergency Alert
+                            </span>
+
+                        </div>
+
+                        <p class="mb-0 mt-2 text-sm leading-6 text-red-800">
                             @alert.Message
                         </p>
 
-                        <small>
-                            Posted:
-                            @alert.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
-                        </small>
+                        <p class="mb-0 mt-3 flex items-center gap-2 text-xs text-red-600">
+                            <i class="ri-time-line"></i>
+                            Posted @alert.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+                        </p>
 
                     </div>
 
@@ -48,408 +55,286 @@
     </div>
 }
 
-<div class="container-fluid">
 
-    <div class="row">
+<!-- Page Header -->
+<div class="mb-8">
 
-        <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100 p-3">
+    <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+        <i class="ri-home-smile-line"></i>
+        Resident Portal
+    </div>
 
-            <h4 class="mb-4">
-                SmartSociety
-            </h4>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+        Resident Dashboard
+    </h1>
 
-            <ul class="nav flex-column">
+    <p class="mt-2 text-slate-500">
+        Welcome to your SmartSociety dashboard.
+    </p>
 
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Index">
-                        Dashboard
-                    </a>
-                </li>
+</div>
 
-                <a class="nav-link text-white"
-                   asp-controller="Resident"
-                   asp-action="Profile">
-                    My Profile
-                </a>
 
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="MyFlat">
-                        My Flat
-                    </a>
-                </li>
+<!-- Main Services -->
+<div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-                <a class="nav-link text-white"
-                   asp-controller="Resident"
-                   asp-action="MaintenanceBills">
-                    Maintenance Bills
-                </a>
+    <!-- My Flat -->
+    <a asp-controller="Resident"
+       asp-action="MyFlat"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
 
-                <li class="nav-item">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Vehicles">
-                        My Vehicles
-                    </a>
-                </li>
+        <div class="mb-5 flex items-start justify-between">
 
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Polls">
-                        Polls
-                    </a>
-                </li>
-
-                <a class="nav-link text-white"
-                   asp-controller="Resident"
-                   asp-action="Visitors">
-                    Visitors
-                </a>
-                
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Complaints">
-                        Complaints
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Amenities">
-                        Amenities
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="MyBookings">
-                        My Bookings
-                    </a>
-                </li>
-
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="Notices">
-                        Notices
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-white"
-                       asp-controller="Resident"
-                       asp-action="EmergencyContacts">
-                        Emergency Contacts
-
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link text-white" 
-                       asp-controller="Resident"
-                       asp-action="Index">
-                        Emergency Alerts
-                    </a>
-                </li>
-
-            </ul>
-
-            <hr />
-
-            <form asp-controller="Account"
-                  asp-action="Logout"
-                  method="post">
-
-                @Html.AntiForgeryToken()
-
-                <button type="submit"
-                        class="btn btn-danger w-100">
-                    Logout
-                </button>
-
-            </form>
-
-        </div>
-
-        
-
-        <!-- Main Content -->
-        <div class="col-md-9 col-lg-10 p-4">
-
-            <h2>Resident Dashboard</h2>
-
-            <p class="text-muted">
-                Welcome to your SmartSociety dashboard.
-            </p>
-
-
-            <!-- Dashboard Cards -->
-            <div class="row mt-4">
-
-                @* Flats *@
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-
-                            <h5>
-                                My Flat
-                            </h5>
-
-                            <p class="text-muted">
-                                View your flat information.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="MyFlat"
-                               class="btn btn-primary">
-                                View Flat
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-
-                @* Bills *@
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-
-                            <h5>
-                                Maintenance Bills
-                            </h5>
-
-                            <p class="text-muted">
-                                Check your maintenance bills.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="MaintenanceBills"
-                               class="btn btn-primary">
-                                View Bills
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-
-                @* Vehicles *@
-                <div class="col-md-4 mb-4">
-
-                    <div class="card shadow-sm h-100">
-
-                        <div class="card-body">
-
-                            <div class="mb-3">
-                                <i class="fas fa-car fa-2x text-primary"></i>
-                            </div>
-
-                            <h5 class="card-title">
-                                My Vehicles
-                            </h5>
-
-                            <p class="card-text text-muted">
-                                Register and manage your vehicles.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="Vehicles"
-                               class="btn btn-primary">
-                                Manage Vehicles
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Polls *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>Society Polls</h5>
-
-                            <p class="text-muted">
-                                Participate in active society polls.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="Polls"
-                               class="btn btn-primary">
-                                View Polls
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Visitors *@
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-
-                            <h5>
-                                Visitors
-                            </h5>
-
-                            <p class="text-muted">
-                                Manage your visitors.
-                            </p>
-                            
-                            <a asp-controller="Resident"
-                               asp-action="Visitors"
-                               class="btn btn-primary">
-                                View Visitors
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-
-                @* Complaints *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>Complaints</h5>
-
-                            <p class="text-muted">
-                                Submit and track your complaints.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="Complaints"
-                               class="btn btn-primary">
-                                Manage Complaints
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Amenities *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>Amenities</h5>
-
-                            <p class="text-muted">
-                                View and book society amenities.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="Amenities"
-                               class="btn btn-primary">
-                                View Amenities
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Bookings *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>My Bookings</h5>
-
-                            <p class="text-muted">
-                                View your amenity bookings.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="MyBookings"
-                               class="btn btn-primary">
-                                View Bookings
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Notices *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>Notices</h5>
-
-                            <p class="text-muted">
-                                View society announcements.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="Notices"
-                               class="btn btn-primary">
-                                View Notices
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                @* Emergency *@
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>
-                                Emergency Contacts
-                            </h5>
-
-                            <p class="card-text text-muted">
-                                Emergency contact numbers.
-                            </p>
-
-                            <a asp-controller="Resident"
-                               asp-action="EmergencyContacts"
-                               class="btn btn-primary">
-                                View Emergency Contacts
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <i class="ri-home-4-line text-xl"></i>
             </div>
 
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-blue-600"></i>
+
         </div>
 
-    </div>
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            My Flat
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            View your assigned flat and residence information.
+        </p>
+
+    </a>
+
+
+    <!-- Maintenance Bills -->
+    <a asp-controller="Resident"
+       asp-action="MaintenanceBills"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="ri-bill-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-emerald-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Maintenance Bills
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            View maintenance charges, payment status and receipts.
+        </p>
+
+    </a>
+
+
+    <!-- Vehicles -->
+    <a asp-controller="Resident"
+       asp-action="Vehicles"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                <i class="ri-car-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-violet-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            My Vehicles
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Register and manage vehicles linked to your residence.
+        </p>
+
+    </a>
+
+
+    <!-- Polls -->
+    <a asp-controller="Resident"
+       asp-action="Polls"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-fuchsia-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-fuchsia-50 text-fuchsia-600">
+                <i class="ri-bar-chart-box-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-fuchsia-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Society Polls
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Participate in active community polls and decisions.
+        </p>
+
+    </a>
+
+
+    <!-- Visitors -->
+    <a asp-controller="Resident"
+       asp-action="Visitors"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <i class="ri-user-received-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Visitors
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Register visitors and manage gate passes.
+        </p>
+
+    </a>
+
+
+    <!-- Complaints -->
+    <a asp-controller="Resident"
+       asp-action="Complaints"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <i class="ri-customer-service-2-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-orange-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Complaints
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Submit complaints and track their resolution status.
+        </p>
+
+    </a>
+
+
+    <!-- Amenities -->
+    <a asp-controller="Resident"
+       asp-action="Amenities"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-amber-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <i class="ri-community-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-amber-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Amenities
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Explore and book available society facilities.
+        </p>
+
+    </a>
+
+
+    <!-- My Bookings -->
+    <a asp-controller="Resident"
+       asp-action="MyBookings"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
+                <i class="ri-calendar-check-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-cyan-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            My Bookings
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            View and track your amenity reservations.
+        </p>
+
+    </a>
+
+
+    <!-- Notices -->
+    <a asp-controller="Resident"
+       asp-action="Notices"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-purple-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                <i class="ri-megaphone-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-purple-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Notices
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Read important society announcements and updates.
+        </p>
+
+    </a>
+
+
+    <!-- Emergency Contacts -->
+    <a asp-controller="Resident"
+       asp-action="EmergencyContacts"
+       class="group rounded-2xl border border-slate-200 bg-white p-6 no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-200 hover:shadow-lg">
+
+        <div class="mb-5 flex items-start justify-between">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                <i class="ri-phone-line text-xl"></i>
+            </div>
+
+            <i class="ri-arrow-right-line text-slate-300 transition group-hover:translate-x-1 group-hover:text-red-600"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-lg font-bold text-slate-900">
+            Emergency Contacts
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-500">
+            Access important emergency contact numbers.
+        </p>
+
+    </a>
 
 </div>

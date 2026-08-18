@@ -2,111 +2,359 @@
 
 @{
     ViewData["Title"] = "Maintenance Bills";
+    Layout = "_ResidentLayout";
+
+    var totalBills = Model.Count();
+    var paidCount = Model.Count(b => b.PaymentStatus == "Paid");
+    var pendingCount = Model.Count(b => b.PaymentStatus != "Paid");
 }
 
-<div class="container mt-4">
+<!-- Page Header -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
 
-        <div>
-            <h2>Maintenance Bills</h2>
-            <p class="text-muted">
-                View your maintenance bills and payment status.
-            </p>
+        <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+
+            <i class="ri-bill-line"></i>
+            Billing
+
         </div>
 
-        <a asp-controller="Resident"
-           asp-action="Index"
-           class="btn btn-secondary">
-            Back to Dashboard
-        </a>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+            Maintenance Bills
+        </h1>
+
+        <p class="mt-2 text-slate-500">
+            View your maintenance bills and payment status.
+        </p>
 
     </div>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            You currently have no maintenance bills.
-        </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
+</div>
 
-            <div class="card-body">
 
-                <div class="table-responsive">
+<!-- Summary Cards -->
+<div class="mb-8 grid gap-4 sm:grid-cols-3">
 
-                    <table class="table table-bordered table-hover">
+    <!-- Total -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                        <thead>
-                            <tr>
-                                <th>Bill ID</th>
-                                <th>Amount Due</th>
-                                <th>Due Date</th>
-                                <th>Water Charges</th>
-                                <th>Security Charges</th>
-                                <th>Repair Charges</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+        <div class="flex items-center justify-between">
 
-                        <tbody>
+            <div>
 
-                            @foreach (var bill in Model)
-                            {
-                                <tr>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Total Bills
+                </p>
 
-                                    <td>
-                                        @bill.BillId
-                                    </td>
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @totalBills
+                </p>
 
-                                    <td>
-                                        @bill.AmountDue.ToString("N2")
-                                    </td>
+            </div>
 
-                                    <td>
-                                        @bill.DueDate.ToString("dd MMM yyyy")
-                                    </td>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
 
-                                    <td>
-                                        @bill.WaterCharges.ToString("N2")
-                                    </td>
-
-                                    <td>
-                                        @bill.SecurityCharges.ToString("N2")
-                                    </td>
-
-                                    <td>
-                                        @bill.RepairCharges.ToString("N2")
-                                    </td>
-
-                                    <td>
-                                        @bill.PaymentStatus
-                                    </td>
-
-                                    <td>
-                                        <a asp-controller="Resident"
-                                           asp-action="BillDetails"
-                                           asp-route-id="@bill.BillId"
-                                           class="btn btn-sm btn-primary">
-                                            View Details
-                                        </a>
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
+                <i class="ri-file-list-3-line text-xl"></i>
 
             </div>
 
         </div>
-    }
+
+    </div>
+
+
+    <!-- Paid -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Paid
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @paidCount
+                </p>
+
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+
+                <i class="ri-checkbox-circle-line text-xl"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Pending -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Outstanding
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @pendingCount
+                </p>
+
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+
+                <i class="ri-time-line text-xl"></i>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
+
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+
+            <i class="ri-bill-line text-2xl"></i>
+
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No maintenance bills
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            You currently have no maintenance bills.
+        </p>
+
+    </div>
+}
+else
+{
+    <!-- Bills Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+
+                <h2 class="mb-0 text-lg font-bold text-slate-900">
+                    Bill History
+                </h2>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Review charges, due dates and payment status.
+                </p>
+
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+
+                <i class="ri-receipt-line text-xl"></i>
+
+            </div>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[1150px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Bill ID
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Amount Due
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Due Date
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Water
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Security
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Repair
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Status
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var bill in Model)
+                    {
+                        <tr class="align-middle transition hover:bg-slate-50">
+
+                            <!-- ID -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-600">
+                                    #@bill.BillId
+                                </span>
+
+                            </td>
+
+
+                            <!-- Amount -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="font-semibold text-slate-900">
+                                    Rs. @bill.AmountDue.ToString("N2")
+                                </span>
+
+                            </td>
+
+
+                            <!-- Due Date -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                    <i class="ri-calendar-line text-slate-400"></i>
+
+                                    @bill.DueDate.ToString("dd MMM yyyy")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Water -->
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                Rs. @bill.WaterCharges.ToString("N2")
+                            </td>
+
+
+                            <!-- Security -->
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                Rs. @bill.SecurityCharges.ToString("N2")
+                            </td>
+
+
+                            <!-- Repair -->
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                                Rs. @bill.RepairCharges.ToString("N2")
+                            </td>
+
+
+                            <!-- Status -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (bill.PaymentStatus == "Paid")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+
+                                        Paid
+
+                                    </span>
+                                }
+                                else if (bill.PaymentStatus == "Partially Paid")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+
+                                        Partially Paid
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+
+                                        @bill.PaymentStatus
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Action -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <a asp-controller="Resident"
+                                   asp-action="BillDetails"
+                                   asp-route-id="@bill.BillId"
+                                   class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white no-underline transition hover:bg-blue-700 hover:text-white">
+
+                                    <i class="ri-eye-line"></i>
+
+                                    View Details
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+
+                Showing
+
+                <span class="font-semibold text-slate-700">
+                    @totalBills
+                </span>
+
+                maintenance bill(s).
+
+            </p>
+
+        </div>
+
+    </div>
+}

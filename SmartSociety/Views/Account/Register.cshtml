@@ -2,119 +2,299 @@
     ViewData["Title"] = "Register";
 }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5">
+<section class="min-h-[calc(100vh-80px)] bg-slate-50 px-6 py-16">
 
-        <div class="card shadow">
-            <div class="card-body p-4">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
 
-                <h2 class="text-center mb-4">
-                    Create Account
-                </h2>
+        <!-- Left Side -->
+        <div class="hidden lg:block">
 
+            <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+                <i class="ri-user-add-line"></i>
+                Join SmartSociety
+            </div>
+
+            <h1 class="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+                Your community,
+                <span class="text-blue-600">
+                    connected.
+                </span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">
+                Create your resident account to access community services,
+                manage visitors, view bills, report issues and stay connected
+                with your society.
+            </p>
+
+
+            <!-- Benefits -->
+            <div class="mt-10 space-y-5">
+
+                <div class="flex items-start gap-4">
+
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                        <i class="ri-bill-line text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-slate-900">
+                            Manage your bills
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            View maintenance charges, payment status and receipts.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="flex items-start gap-4">
+
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                        <i class="ri-user-received-line text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-slate-900">
+                            Manage visitors
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            Create visitor passes for secure gate verification.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="flex items-start gap-4">
+
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                        <i class="ri-community-line text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-slate-900">
+                            Stay connected
+                        </h3>
+
+                        <p class="mt-1 text-sm text-slate-500">
+                            Access notices, polls, amenities and community services.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Registration Card -->
+        <div class="mx-auto w-full max-w-lg">
+
+            <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-xl sm:p-10">
+
+                <!-- Heading -->
+                <div class="text-center">
+
+                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                        <i class="ri-user-add-line text-2xl"></i>
+                    </div>
+
+                    <h2 class="mt-5 text-2xl font-bold text-slate-900">
+                        Create your account
+                    </h2>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        Enter your details to register as a resident.
+                    </p>
+
+                </div>
+
+
+                <!-- Error -->
                 @if (ViewBag.Error != null)
                 {
-                    <div class="alert alert-danger">
-                        @ViewBag.Error
+                    <div class="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+
+                        <i class="ri-error-warning-line mt-0.5 text-lg"></i>
+
+                        <span>
+                            @ViewBag.Error
+                        </span>
+
                     </div>
                 }
 
+
+                <!-- Form -->
                 <form asp-controller="Account"
                       asp-action="Register"
-                      method="post">
+                      method="post"
+                      class="mt-8 space-y-5">
 
                     @Html.AntiForgeryToken()
 
-                    <div class="mb-3">
-                        <label class="form-label">
+
+                    <!-- Full Name -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">
                             Full Name
                         </label>
 
-                        <input type="text"
-                               name="fullName"
-                               class="form-control"
-                               placeholder="Enter your full name"
-                               required />
+                        <div class="relative">
+
+                            <i class="ri-user-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input type="text"
+                                   name="fullName"
+                                   placeholder="Enter your full name"
+                                   required
+                                   class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                        </div>
+
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">
+
+                    <!-- Email -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">
                             Email
                         </label>
 
-                        <input type="email"
-                               name="email"
-                               class="form-control"
-                               placeholder="Enter your email"
-                               required />
+                        <div class="relative">
+
+                            <i class="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input type="email"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   required
+                                   class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                        </div>
+
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">
+
+                    <!-- Phone -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">
                             Phone Number
                         </label>
 
-                        <input type="tel"
-                               name="phoneNumber"
-                               class="form-control"
-                               placeholder="Enter your phone number"
-                               required />
+                        <div class="relative">
+
+                            <i class="ri-phone-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input type="tel"
+                                   name="phoneNumber"
+                                   placeholder="Enter your phone number"
+                                   required
+                                   class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                        </div>
+
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">
+
+                    <!-- Resident Type -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">
                             Resident Type
                         </label>
 
-                        <select name="residentType"
-                                class="form-select"
-                                required>
+                        <div class="relative">
 
-                            <option value="">
-                                Select resident type
-                            </option>
+                            <i class="ri-home-4-line pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
 
-                            <option value="Owner">
-                                Owner
-                            </option>
+                            <select name="residentType"
+                                    required
+                                    class="w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-10 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
 
-                            <option value="Tenant">
-                                Tenant
-                            </option>
+                                <option value="">
+                                    Select resident type
+                                </option>
 
-                        </select>
+                                <option value="Owner">
+                                    Owner
+                                </option>
+
+                                <option value="Tenant">
+                                    Tenant
+                                </option>
+
+                            </select>
+
+                            <i class="ri-arrow-down-s-line pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                        </div>
+
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">
+
+                    <!-- Password -->
+                    <div>
+
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">
                             Password
                         </label>
 
-                        <input type="password"
-                               name="password"
-                               class="form-control"
-                               placeholder="Enter your password"
-                               required />
+                        <div class="relative">
+
+                            <i class="ri-lock-password-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                            <input type="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   required
+                                   class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                        </div>
+
                     </div>
 
+
+                    <!-- Submit -->
                     <button type="submit"
-                            class="btn btn-primary w-100">
-                        Register
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-700">
+
+                        Create Account
+
+                        <i class="ri-arrow-right-line"></i>
+
                     </button>
 
                 </form>
 
-                <div class="text-center mt-3">
-                    <span>Already have an account?</span>
+
+                <!-- Login -->
+                <div class="mt-6 text-center text-sm text-slate-500">
+
+                    Already have an account?
 
                     <a asp-controller="Account"
-                       asp-action="Login">
-                        Login
+                       asp-action="Login"
+                       class="font-semibold text-blue-600 no-underline hover:text-blue-700">
+
+                        Sign in
+
                     </a>
+
                 </div>
 
             </div>
+
         </div>
 
     </div>
-</div>
+
+</section>

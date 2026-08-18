@@ -2,95 +2,287 @@
 
 @{
     ViewData["Title"] = "Manage Amenities";
+    Layout = "_AdminLayout";
 }
 
-<div class="container mt-4">
+<!-- Page Heading -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-            <h2>Manage Amenities</h2>
 
-            <p class="text-muted">
-                Manage society amenities.
+            <div class="inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+                <i class="ri-community-line"></i>
+                Amenities
+            </div>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                Manage Amenities
+            </h2>
+
+            <p class="mt-2 text-slate-500">
+                View and manage facilities available to society residents.
             </p>
+
         </div>
 
-        <div>
-            <a asp-controller="Admin"
-               asp-action="CreateAmenity"
-               class="btn btn-primary">
-                Add Amenity
-            </a>
 
-            <a asp-controller="Admin"
-               asp-action="Index"
-               class="btn btn-secondary">
-                Dashboard
-            </a>
-        </div>
+        <a asp-controller="Admin"
+           asp-action="CreateAmenity"
+           class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-blue-700 hover:text-white">
+
+            <i class="ri-add-line"></i>
+            Add Amenity
+
+        </a>
 
     </div>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            No amenities have been added yet.
+</div>
+
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+            <i class="ri-community-line text-2xl"></i>
         </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
 
-            <div class="card-body">
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No amenities added
+        </h3>
 
-                <div class="table-responsive">
+        <p class="mt-2 text-sm text-slate-500">
+            No society amenities have been created yet.
+        </p>
 
-                    <table class="table table-bordered table-hover">
+        <a asp-controller="Admin"
+           asp-action="CreateAmenity"
+           class="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white no-underline transition hover:bg-blue-700 hover:text-white">
 
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Description</th>
-                                <th>Bookings</th>
-                            </tr>
-                        </thead>
+            <i class="ri-add-line"></i>
+            Add First Amenity
 
-                        <tbody>
+        </a>
 
-                            @foreach (var amenity in Model)
-                            {
-                                <tr>
+    </div>
+}
+else
+{
+    <!-- Summary -->
+    <div class="mb-6 grid gap-4 sm:grid-cols-2">
 
-                                    <td>
-                                        @amenity.AmenityId
-                                    </td>
+        <!-- Amenities -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                                    <td>
-                                        @amenity.Name
-                                    </td>
+            <div class="flex items-center justify-between">
 
-                                    <td>
-                                        @amenity.Description
-                                    </td>
+                <div>
 
-                                    <td>
-                                        @amenity.Bookings.Count
-                                    </td>
+                    <p class="mb-0 text-sm font-medium text-slate-500">
+                        Total Amenities
+                    </p>
 
-                                </tr>
-                            }
+                    <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                        @Model.Count
+                    </p>
 
-                        </tbody>
+                </div>
 
-                    </table>
-
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                    <i class="ri-community-line text-xl"></i>
                 </div>
 
             </div>
 
         </div>
-    }
 
-</div>
+
+        <!-- Bookings -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="mb-0 text-sm font-medium text-slate-500">
+                        Total Bookings
+                    </p>
+
+                    <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                        @Model.Sum(a => a.Bookings?.Count ?? 0)
+                    </p>
+
+                </div>
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <i class="ri-calendar-check-line text-xl"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Amenities Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+
+                <h3 class="mb-0 text-lg font-bold text-slate-900">
+                    Society Amenities
+                </h3>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Available facilities and their booking activity.
+                </p>
+
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <i class="ri-building-2-line text-xl"></i>
+            </div>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[750px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            ID
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Amenity
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Description
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Bookings
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var amenity in Model)
+                    {
+                        <tr class="transition hover:bg-slate-50">
+
+                            <!-- ID -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1.5 text-sm font-semibold text-slate-600">
+                                    #@amenity.AmenityId
+                                </span>
+
+                            </td>
+
+
+                            <!-- Name -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                                        <i class="ri-community-line"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <p class="mb-0 font-semibold text-slate-900">
+                                            @amenity.Name
+                                        </p>
+
+                                        <p class="mb-0 text-xs text-slate-400">
+                                            Society facility
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Description -->
+                            <td class="px-6 py-4">
+
+                                @if (string.IsNullOrWhiteSpace(amenity.Description))
+                                {
+                                    <span class="text-sm text-slate-400">
+                                        No description provided
+                                    </span>
+                                }
+                                else
+                                {
+                                    <p class="mb-0 max-w-xl text-sm leading-6 text-slate-600">
+                                        @amenity.Description
+                                    </p>
+                                }
+
+                            </td>
+
+
+                            <!-- Bookings -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+
+                                    <i class="ri-calendar-check-line"></i>
+
+                                    @(amenity.Bookings?.Count ?? 0)
+
+                                    @((amenity.Bookings?.Count ?? 0) == 1
+                                        ? "Booking"
+                                        : "Bookings")
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+                Showing
+                <span class="font-semibold text-slate-700">
+                    @Model.Count
+                </span>
+                amenity record(s).
+            </p>
+
+        </div>
+
+    </div>
+}
