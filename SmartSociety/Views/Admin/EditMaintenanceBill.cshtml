@@ -2,209 +2,427 @@
 
 @{
     ViewData["Title"] = "Edit Maintenance Bill";
+    Layout = "_AdminLayout";
 }
 
-<div class="container mt-5">
+<div class="mx-auto max-w-4xl">
 
-    <div class="card shadow">
+    <!-- Page Heading -->
+    <div class="mb-8">
 
-        <div class="card-body p-4">
+        <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+            <i class="ri-edit-line"></i>
+            Finance
+        </div>
 
-            <h2 class="mb-4">
-                Edit Maintenance Bill
-            </h2>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+            Edit Maintenance Bill
+        </h2>
 
-            @if (ViewBag.Error != null)
-            {
-                <div class="alert alert-danger">
-                    @ViewBag.Error
+        <p class="mt-2 text-slate-500">
+            Update outstanding charges, due date and payment status.
+        </p>
+
+    </div>
+
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+
+            <i class="ri-error-warning-line mt-0.5 text-lg"></i>
+
+            <span>
+                @ViewBag.Error
+            </span>
+
+        </div>
+    }
+
+
+    <!-- Bill Summary -->
+    <div class="mb-6 grid gap-4 sm:grid-cols-2">
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+            <div class="flex items-center gap-4">
+
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <i class="ri-building-line text-xl"></i>
                 </div>
-            }
 
-            <form asp-controller="Admin"
-                  asp-action="EditMaintenanceBill"
-                  method="post">
+                <div>
+                    <p class="mb-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Flat
+                    </p>
 
-                @Html.AntiForgeryToken()
+                    <p class="mb-0 mt-1 font-bold text-slate-900">
+                        @Model.Flat?.BlockName - @Model.Flat?.FlatNumber
+                    </p>
+                </div>
 
-                <input type="hidden"
-                       name="billId"
-                       value="@Model.BillId" />
+            </div>
+
+        </div>
+
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+            <div class="flex items-center gap-4">
+
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <i class="ri-file-list-3-line text-xl"></i>
+                </div>
+
+                <div>
+                    <p class="mb-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Bill ID
+                    </p>
+
+                    <p class="mb-0 mt-1 font-bold text-slate-900">
+                        #@Model.BillId
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Form -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Header -->
+        <div class="border-b border-slate-200 px-6 py-5 sm:px-8">
+
+            <div class="flex items-center gap-4">
+
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <i class="ri-bill-line text-xl"></i>
+                </div>
+
+                <div>
+                    <h3 class="mb-0 text-lg font-bold text-slate-900">
+                        Bill Information
+                    </h3>
+
+                    <p class="mb-0 mt-1 text-sm text-slate-500">
+                        Modify the remaining charges and payment information.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form asp-controller="Admin"
+              asp-action="EditMaintenanceBill"
+              method="post"
+              class="p-6 sm:p-8">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="billId"
+                   value="@Model.BillId" />
+
+
+            <div class="space-y-6">
 
                 <!-- Flat -->
-                <div class="mb-3">
+                <div>
 
-                    <label class="form-label">
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
                         Flat
                     </label>
 
-                    <input type="text"
-                           class="form-control"
-                           value="@Model.Flat?.BlockName - @Model.Flat?.FlatNumber"
-                           readonly />
+                    <div class="relative">
+
+                        <i class="ri-building-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                        <input type="text"
+                               value="@Model.Flat?.BlockName - @Model.Flat?.FlatNumber"
+                               readonly
+                               class="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-slate-500 outline-none" />
+
+                    </div>
 
                 </div>
 
-                <!-- Due Date -->
-                <div class="mb-3">
 
-                    <label class="form-label">
+                <!-- Due Date -->
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
                         Due Date
                     </label>
 
-                    <input type="date"
-                           name="dueDate"
-                           class="form-control"
-                           value="@Model.DueDate.ToString("yyyy-MM-dd")"
-                           required />
+                    <div class="relative">
+
+                        <i class="ri-calendar-line absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                        <input type="date"
+                               name="dueDate"
+                               value="@Model.DueDate.ToString("yyyy-MM-dd")"
+                               required
+                               class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                    </div>
 
                 </div>
+
 
                 <!-- Charges -->
-                <div class="row">
+                <div>
 
-                    <div class="col-md-4 mb-3">
+                    <div class="mb-4">
 
-                        <label class="form-label">
-                            Outstanding Water Charges
-                        </label>
+                        <h4 class="text-sm font-semibold text-slate-700">
+                            Outstanding Charges
+                        </h4>
 
-                        <input type="number"
-                               name="waterCharges"
-                               class="form-control"
-                               value="@Model.WaterCharges"
-                               min="0"
-                               step="0.01"
-                               required />
+                        <p class="mt-1 text-xs text-slate-400">
+                            Update the remaining amount for each charge category.
+                        </p>
 
                     </div>
 
-                    <div class="col-md-4 mb-3">
 
-                        <label class="form-label">
-                            Outstanding Security Charges
-                        </label>
+                    <div class="grid gap-4 md:grid-cols-3">
 
-                        <input type="number"
-                               name="securityCharges"
-                               class="form-control"
-                               value="@Model.SecurityCharges"
-                               min="0"
-                               step="0.01"
-                               required />
+                        <!-- Water -->
+                        <div>
 
-                    </div>
+                            <label class="mb-2 block text-sm font-medium text-slate-600">
+                                Water
+                            </label>
 
-                    <div class="col-md-4 mb-3">
+                            <div class="relative">
 
-                        <label class="form-label">
-                            Outstanding Repair Charges
-                        </label>
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+                                    Rs.
+                                </span>
 
-                        <input type="number"
-                               name="repairCharges"
-                               class="form-control"
-                               value="@Model.RepairCharges"
-                               min="0"
-                               step="0.01"
-                               required />
+                                <input type="number"
+                                       name="waterCharges"
+                                       value="@Model.WaterCharges"
+                                       min="0"
+                                       step="0.01"
+                                       required
+                                       class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Security -->
+                        <div>
+
+                            <label class="mb-2 block text-sm font-medium text-slate-600">
+                                Security
+                            </label>
+
+                            <div class="relative">
+
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+                                    Rs.
+                                </span>
+
+                                <input type="number"
+                                       name="securityCharges"
+                                       value="@Model.SecurityCharges"
+                                       min="0"
+                                       step="0.01"
+                                       required
+                                       class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Repair -->
+                        <div>
+
+                            <label class="mb-2 block text-sm font-medium text-slate-600">
+                                Repair
+                            </label>
+
+                            <div class="relative">
+
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
+                                    Rs.
+                                </span>
+
+                                <input type="number"
+                                       name="repairCharges"
+                                       value="@Model.RepairCharges"
+                                       min="0"
+                                       step="0.01"
+                                       required
+                                       class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+
+                            </div>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-                <!-- Total -->
-                <div class="mb-4">
 
-                    <label class="form-label fw-bold">
-                        Remaining Amount Due
-                    </label>
+                <!-- Remaining Total -->
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
 
-                    <div class="form-control bg-light fs-5 fw-bold">
-                        <span id="totalAmount">0.00</span>
+                    <div class="flex items-center justify-between gap-4">
+
+                        <div>
+
+                            <p class="mb-0 text-sm font-semibold text-emerald-800">
+                                Remaining Amount Due
+                            </p>
+
+                            <p class="mb-0 mt-1 text-xs text-emerald-600">
+                                Calculated automatically from outstanding charges.
+                            </p>
+
+                        </div>
+
+                        <div class="whitespace-nowrap text-right">
+
+                            <span class="text-sm font-semibold text-emerald-600">
+                                Rs.
+                            </span>
+
+                            <span id="totalAmount"
+                                  class="ml-1 text-2xl font-bold text-emerald-800">
+                                0.00
+                            </span>
+
+                        </div>
+
                     </div>
 
                 </div>
 
-                <!-- Status -->
-                <div class="mb-4">
 
-                    <label class="form-label">
+                <!-- Payment Status -->
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
                         Payment Status
                     </label>
 
-                    <select name="paymentStatus"
-                            class="form-select"
-                            required>
+                    <div class="relative">
 
-                        <option value="Pending"
-                                selected="@(Model.PaymentStatus == "Pending")">
-                            Pending
-                        </option>
+                        <i class="ri-bank-card-line pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
 
-                        <option value="Partially Paid"
-                                selected="@(Model.PaymentStatus == "Partially Paid")">
-                            Partially Paid
-                        </option>
+                        <select name="paymentStatus"
+                                required
+                                class="w-full appearance-none rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-10 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
 
-                        <option value="Paid"
-                                selected="@(Model.PaymentStatus == "Paid")">
-                            Paid
-                        </option>
+                            <option value="Pending"
+                                    selected="@(Model.PaymentStatus == "Pending")">
+                                Pending
+                            </option>
 
-                    </select>
+                            <option value="Partially Paid"
+                                    selected="@(Model.PaymentStatus == "Partially Paid")">
+                                Partially Paid
+                            </option>
+
+                            <option value="Paid"
+                                    selected="@(Model.PaymentStatus == "Paid")">
+                                Paid
+                            </option>
+
+                        </select>
+
+                        <i class="ri-arrow-down-s-line pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                    </div>
 
                 </div>
 
-                <!-- Buttons -->
+            </div>
+
+
+            <!-- Actions -->
+            <div class="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
+
                 <button type="submit"
-                        class="btn btn-primary">
+                        class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+
+                    <i class="ri-save-line"></i>
                     Save Changes
+
                 </button>
 
                 <a asp-controller="Admin"
                    asp-action="MaintenanceBills"
-                   class="btn btn-secondary">
+                   class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 no-underline transition hover:bg-slate-50 hover:text-slate-900">
+
+                    <i class="ri-arrow-left-line"></i>
                     Cancel
+
                 </a>
 
-            </form>
+            </div>
 
-        </div>
+        </form>
 
     </div>
 
 </div>
 
 
-<script>
+@section Scripts {
 
-    function calculateTotal() {
+    <script>
 
-        const water =
-            parseFloat(document.querySelector('[name="waterCharges"]').value) || 0;
+        function calculateTotal() {
 
-        const security =
-            parseFloat(document.querySelector('[name="securityCharges"]').value) || 0;
+            const water =
+                parseFloat(
+                    document.querySelector('[name="waterCharges"]').value
+                ) || 0;
 
-        const repair =
-            parseFloat(document.querySelector('[name="repairCharges"]').value) || 0;
+            const security =
+                parseFloat(
+                    document.querySelector('[name="securityCharges"]').value
+                ) || 0;
 
-        const total = water + security + repair;
+            const repair =
+                parseFloat(
+                    document.querySelector('[name="repairCharges"]').value
+                ) || 0;
 
-        document.getElementById("totalAmount").textContent =
-            total.toFixed(2);
-    }
+            const total =
+                water + security + repair;
 
-    document.querySelector('[name="waterCharges"]')
-        .addEventListener("input", calculateTotal);
+            document.getElementById("totalAmount").textContent =
+                total.toFixed(2);
+        }
 
-    document.querySelector('[name="securityCharges"]')
-        .addEventListener("input", calculateTotal);
 
-    document.querySelector('[name="repairCharges"]')
-        .addEventListener("input", calculateTotal);
+        document
+            .querySelector('[name="waterCharges"]')
+            .addEventListener("input", calculateTotal);
 
-    calculateTotal();
+        document
+            .querySelector('[name="securityCharges"]')
+            .addEventListener("input", calculateTotal);
 
-</script>
+        document
+            .querySelector('[name="repairCharges"]')
+            .addEventListener("input", calculateTotal);
+
+        calculateTotal();
+
+    </script>
+
+}

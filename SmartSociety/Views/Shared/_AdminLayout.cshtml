@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - SmartSociety Admin</title>
+
+    <!-- Bootstrap - temporary compatibility -->
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4"></script>
+
+    <!-- daisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5"
+          rel="stylesheet"
+          type="text/css" />
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+          rel="stylesheet" />
+
+    <!-- Project CSS -->
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/SmartSociety.styles.css"
+          asp-append-version="true" />
+
+<style>
+
+    .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: 0.75rem;
+        padding: 0.625rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: rgb(203 213 225);
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .mobile-nav-link:hover {
+        background-color: rgb(30 41 59);
+        color: white;
+    }
+
+    body.mobile-menu-open {
+        overflow: hidden;
+    }
+
+</style>
+</head>
+
+
+<body class="bg-slate-100">
+
+<div class="ss-dashboard flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <!-- MOBILE SIDEBAR BACKDROP -->
+<div id="mobileSidebarBackdrop"
+     class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden"
+     onclick="closeMobileSidebar()">
+</div>
+
+
+<!-- MOBILE SIDEBAR -->
+<aside id="mobileSidebar"
+       class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-slate-950 text-white transition-transform duration-300 lg:hidden">
+
+    <!-- Brand -->
+    <div class="flex h-20 items-center justify-between border-b border-slate-800 px-5">
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="flex items-center gap-3 no-underline">
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                <i class="ri-building-4-line text-xl"></i>
+            </div>
+
+            <div>
+                <div class="text-lg font-bold text-white">
+                    SmartSociety
+                </div>
+
+                <div class="text-xs text-slate-400">
+                    Administration
+                </div>
+            </div>
+
+        </a>
+
+        <button type="button"
+                onclick="closeMobileSidebar()"
+                class="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">
+
+            <i class="ri-close-line text-2xl"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto px-4 py-5">
+
+        <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Main
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="mobile-nav-link">
+                <i class="ri-dashboard-line text-lg"></i>
+                Dashboard
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Residents"
+               class="mobile-nav-link">
+                <i class="ri-group-line text-lg"></i>
+                Residents
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Flats"
+               class="mobile-nav-link">
+                <i class="ri-building-line text-lg"></i>
+                Flats
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Vehicles"
+               class="mobile-nav-link">
+                <i class="ri-car-line text-lg"></i>
+                Resident Vehicles
+            </a>
+
+        </div>
+
+
+        <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Finance
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="MaintenanceBills"
+               class="mobile-nav-link">
+                <i class="ri-bill-line text-lg"></i>
+                Maintenance Bills
+            </a>
+
+        </div>
+
+
+        <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Security
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="Visitors"
+               class="mobile-nav-link">
+                <i class="ri-user-received-line text-lg"></i>
+                Visitors
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="GateLogs"
+               class="mobile-nav-link">
+                <i class="ri-door-open-line text-lg"></i>
+                Gate Logs
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="CreateGuard"
+               class="mobile-nav-link">
+                <i class="ri-shield-user-line text-lg"></i>
+                Create Guard
+            </a>
+
+        </div>
+
+
+        <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Staff & Support
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="Staff"
+               class="mobile-nav-link">
+                <i class="ri-team-line text-lg"></i>
+                Staff Management
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="CreateMaintenanceStaff"
+               class="mobile-nav-link">
+                <i class="ri-user-settings-line text-lg"></i>
+                Create Staff
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Complaints"
+               class="mobile-nav-link">
+                <i class="ri-customer-service-2-line text-lg"></i>
+                Complaints
+            </a>
+
+        </div>
+
+
+        <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Community
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="Amenities"
+               class="mobile-nav-link">
+                <i class="ri-community-line text-lg"></i>
+                Amenities
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="AmenityBookings"
+               class="mobile-nav-link">
+                <i class="ri-calendar-check-line text-lg"></i>
+                Amenity Bookings
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Notices"
+               class="mobile-nav-link">
+                <i class="ri-megaphone-line text-lg"></i>
+                Notices
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Polls"
+               class="mobile-nav-link">
+                <i class="ri-bar-chart-box-line text-lg"></i>
+                Polls
+            </a>
+
+        </div>
+
+
+        <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Emergency
+        </p>
+
+        <div class="space-y-1">
+
+            <a asp-controller="Admin"
+               asp-action="EmergencyContacts"
+               class="mobile-nav-link">
+                <i class="ri-contacts-book-2-line text-lg"></i>
+                Emergency Contacts
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="EmergencyAlerts"
+               class="mobile-nav-link">
+                <i class="ri-alarm-warning-line text-lg"></i>
+                Emergency Alerts
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Logout -->
+    <div class="border-t border-slate-800 p-4">
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-400 transition hover:bg-red-500/10 hover:text-red-400">
+
+                <i class="ri-logout-box-r-line text-lg"></i>
+                Sign Out
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+    <aside class="hidden w-72 shrink-0 flex-col bg-slate-950 text-white lg:flex">
+
+        <!-- Brand -->
+        <div class="flex h-20 items-center border-b border-slate-800 px-6">
+
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="flex items-center gap-3 no-underline">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                    <i class="ri-building-4-line text-xl"></i>
+                </div>
+
+                <div>
+                    <div class="text-lg font-bold text-white">
+                        SmartSociety
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        Administration
+                    </div>
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto px-4 py-6">
+
+            <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Main
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-dashboard-line text-lg"></i>
+                    Dashboard
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Residents"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-group-line text-lg"></i>
+                    Residents
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Flats"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-building-line text-lg"></i>
+                    Flats
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Vehicles"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-car-line text-lg"></i>
+                    Resident Vehicles
+                </a>
+
+            </div>
+
+
+            <p class="mb-3 mt-7 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Finance
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="MaintenanceBills"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-bill-line text-lg"></i>
+                    Maintenance Bills
+                </a>
+
+            </div>
+
+
+            <p class="mb-3 mt-7 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Security
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="Visitors"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-user-received-line text-lg"></i>
+                    Visitors
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="GateLogs"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-door-open-line text-lg"></i>
+                    Gate Logs
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="CreateGuard"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-shield-user-line text-lg"></i>
+                    Create Guard
+                </a>
+
+            </div>
+
+
+            <p class="mb-3 mt-7 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Staff & Support
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="Staff"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-team-line text-lg"></i>
+                    Staff Management
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="CreateMaintenanceStaff"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-user-settings-line text-lg"></i>
+                    Create Staff
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Complaints"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-customer-service-2-line text-lg"></i>
+                    Complaints
+                </a>
+
+            </div>
+
+
+            <p class="mb-3 mt-7 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Community
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="Amenities"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-community-line text-lg"></i>
+                    Amenities
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="AmenityBookings"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-calendar-check-line text-lg"></i>
+                    Amenity Bookings
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Notices"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-megaphone-line text-lg"></i>
+                    Notices
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Polls"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-bar-chart-box-line text-lg"></i>
+                    Polls
+                </a>
+
+            </div>
+
+
+            <p class="mb-3 mt-7 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Emergency
+            </p>
+
+            <div class="space-y-1">
+
+                <a asp-controller="Admin"
+                   asp-action="EmergencyContacts"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-contacts-book-2-line text-lg"></i>
+                    Emergency Contacts
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="EmergencyAlerts"
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 no-underline transition hover:bg-slate-800 hover:text-white">
+                    <i class="ri-alarm-warning-line text-lg"></i>
+                    Emergency Alerts
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- Logout -->
+        <div class="border-t border-slate-800 p-4">
+
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-400 transition hover:bg-red-500/10 hover:text-red-400">
+
+                    <i class="ri-logout-box-r-line text-lg"></i>
+                    Sign Out
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- PAGE AREA -->
+    <div class="min-w-0 flex-1">
+
+        <!-- Top Header -->
+<header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+
+    <div class="flex items-center gap-3">
+
+        <!-- Mobile Menu Button -->
+        <button type="button"
+                onclick="openMobileSidebar()"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 lg:hidden">
+
+            <i class="ri-menu-line text-2xl"></i>
+
+        </button>
+
+        <div>
+
+            <h1 class="text-lg font-bold text-slate-900">
+                @ViewData["Title"]
+            </h1>
+
+            <p class="mb-0 hidden text-xs text-slate-500 sm:block">
+                SmartSociety Administration
+            </p>
+
+        </div>
+
+    </div>
+
+
+            <div class="flex items-center gap-3">
+
+                <div class="hidden text-right sm:block">
+
+                    <p class="mb-0 text-sm font-semibold text-slate-900">
+                        Administrator
+                    </p>
+
+                    <p class="mb-0 text-xs text-slate-500">
+                        Admin Account
+                    </p>
+
+                </div>
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                    <i class="ri-admin-line"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Individual Admin Page -->
+        <main class="p-6 lg:p-8">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/site.js"
+        asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+<script>
+
+    function openMobileSidebar() {
+
+        const sidebar =
+            document.getElementById("mobileSidebar");
+
+        const backdrop =
+            document.getElementById("mobileSidebarBackdrop");
+
+        sidebar.classList.remove("-translate-x-full");
+        sidebar.classList.add("translate-x-0");
+
+        backdrop.classList.remove("hidden");
+
+        document.body.classList.add("mobile-menu-open");
+    }
+
+
+    function closeMobileSidebar() {
+
+        const sidebar =
+            document.getElementById("mobileSidebar");
+
+        const backdrop =
+            document.getElementById("mobileSidebarBackdrop");
+
+        sidebar.classList.remove("translate-x-0");
+        sidebar.classList.add("-translate-x-full");
+
+        backdrop.classList.add("hidden");
+
+        document.body.classList.remove("mobile-menu-open");
+    }
+
+
+    // Close sidebar after clicking a navigation link
+    document.querySelectorAll(".mobile-nav-link")
+        .forEach(link => {
+
+            link.addEventListener("click", function () {
+                closeMobileSidebar();
+            });
+
+        });
+
+</script>
+
+</body>
+</html>

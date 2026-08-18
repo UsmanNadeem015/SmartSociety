@@ -1,91 +1,114 @@
 ﻿@{
     ViewData["Title"] = "Maintenance Dashboard";
+    Layout = "_MaintenanceLayout";
 }
 
-<div class="container-fluid">
+<!-- Header -->
+<div class="mb-8">
 
-    <div class="row">
+    <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
 
-        <!-- Sidebar -->
-        <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100 p-3">
+        <i class="ri-tools-line"></i>
+        Maintenance
 
-            <h4 class="mb-4">
-                SmartSociety Maintenance
-            </h4>
+    </div>
 
-            <ul class="nav flex-column">
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+        Maintenance Staff Dashboard
+    </h1>
 
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Maintenance"
-                       asp-action="Index">
-                        Dashboard
-                    </a>
-                </li>
+    <p class="mt-2 text-slate-500">
+        Manage complaints assigned to you.
+    </p>
 
-                <li class="nav-item mb-2">
-                    <a class="nav-link text-white"
-                       asp-controller="Maintenance"
-                       asp-action="Complaints">
-                        Assigned Complaints
-                    </a>
-                </li>
+</div>
 
-            </ul>
 
-            <hr />
+<!-- Main Action -->
+<div class="grid gap-5 lg:grid-cols-2">
 
-            <form asp-controller="Account"
-                  asp-action="Logout"
-                  method="post">
+    <a asp-controller="Maintenance"
+       asp-action="Complaints"
+       class="group rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 no-underline transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:bg-emerald-50 hover:shadow-lg">
 
-                @Html.AntiForgeryToken()
+        <div class="mb-6 flex items-start justify-between">
 
-                <button type="submit"
-                        class="btn btn-danger w-100">
-                    Logout
-                </button>
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white">
 
-            </form>
+                <i class="ri-customer-service-2-line text-2xl"></i>
+
+            </div>
+
+            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-emerald-600 shadow-sm transition group-hover:translate-x-1">
+
+                <i class="ri-arrow-right-line"></i>
+
+            </div>
 
         </div>
 
-        <!-- Main Content -->
-        <div class="col-md-9 col-lg-10 p-4">
 
-            <h2>Maintenance Staff Dashboard</h2>
+        <h2 class="mb-0 text-xl font-bold text-slate-900">
+            Assigned Complaints
+        </h2>
 
-            <p class="text-muted">
-                Manage complaints assigned to you.
+        <p class="mb-0 mt-2 max-w-md text-sm leading-6 text-slate-600">
+            View complaints assigned to you and update their resolution progress.
+        </p>
+
+
+        <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">
+
+            <i class="ri-list-check-3"></i>
+            View Complaints
+
+        </div>
+
+    </a>
+
+
+    <!-- Information -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+
+            <i class="ri-information-line text-2xl"></i>
+
+        </div>
+
+        <h2 class="mb-0 text-xl font-bold text-slate-900">
+            Maintenance Workflow
+        </h2>
+
+        <p class="mb-0 mt-2 text-sm leading-6 text-slate-600">
+            Review assigned resident complaints, complete the required maintenance work and keep complaint status up to date.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Reminder -->
+<div class="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+
+    <div class="flex items-start gap-3">
+
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+
+            <i class="ri-time-line"></i>
+
+        </div>
+
+        <div>
+
+            <p class="mb-0 text-sm font-semibold text-amber-900">
+                Keep complaint status updated
             </p>
 
-            <div class="row mt-4">
-
-                <div class="col-md-4 mb-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <h5>Assigned Complaints</h5>
-
-                            <p class="text-muted">
-                                View complaints assigned to you.
-                            </p>
-
-                            <a asp-controller="Maintenance"
-                               asp-action="Complaints"
-                               class="btn btn-primary">
-                                View Complaints
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+            <p class="mb-0 mt-1 text-xs leading-5 text-amber-700">
+                Update assigned complaints as work progresses so residents and administration can track their resolution.
+            </p>
 
         </div>
 

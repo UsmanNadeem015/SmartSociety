@@ -2,220 +2,460 @@
 
 @{
     ViewData["Title"] = "My Complaints";
+    Layout = "_ResidentLayout";
+
+    var pendingCount = Model.Count(c => c.Status == "Pending");
+    var progressCount = Model.Count(c => c.Status == "In Progress");
+    var resolvedCount = Model.Count(c => c.Status == "Resolved");
 }
 
-<div class="container mt-4">
+<!-- Page Header -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-            <h2>My Complaints</h2>
-            <p class="text-muted">
-                View and track your complaints.
+
+            <div class="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700">
+                <i class="ri-customer-service-2-line"></i>
+                Complaints
+            </div>
+
+            <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                My Complaints
+            </h1>
+
+            <p class="mt-2 text-slate-500">
+                View and track complaints you have submitted.
             </p>
+
         </div>
 
-        <div class="d-flex gap-2">
 
-            <a asp-controller="Resident"
-               asp-action="Index"
-               class="btn btn-secondary">
-                Dashboard
-            </a>
+        <a asp-controller="Resident"
+           asp-action="CreateComplaint"
+           class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-blue-700 hover:text-white">
 
-            <a asp-controller="Resident"
-               asp-action="CreateComplaint"
-               class="btn btn-primary">
-                Create Complaint
-            </a>
+            <i class="ri-add-line"></i>
+            Create Complaint
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Summary Cards -->
+<div class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+    <!-- Total -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Total Complaints
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @Model.Count
+                </p>
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <i class="ri-file-list-3-line text-xl"></i>
+            </div>
 
         </div>
 
     </div>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            You have not submitted any complaints yet.
-        </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
 
-            <div class="card-body">
+    <!-- Pending -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                <div class="table-responsive">
+        <div class="flex items-center justify-between">
 
-                    <table class="table table-bordered table-hover">
+            <div>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Pending
+                </p>
 
-                        <thead>
-                            <tr>
-                                <th>Complaint ID</th>
-                                <th>Category</th>
-                                <th>Description</th>
-                                <th>Photo</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @pendingCount
+                </p>
+            </div>
 
-                        <tbody>
-
-                            @foreach (var complaint in Model)
-                            {
-                                <tr>
-
-                                    <td>
-                                        @complaint.ComplaintId
-                                    </td>
-
-                                    <td>
-                                        @complaint.Category
-                                    </td>
-
-                                    <td>
-                                        @complaint.Description
-                                    </td>
-
-                                    <td>
-                                        @if (!string.IsNullOrEmpty(complaint.PhotoPath))
-                                        {
-                                            <img src="@complaint.PhotoPath"
-                                                 alt="Complaint Photo"
-                                                 class="complaint-thumbnail"
-                                                 onclick="openComplaintImage('@complaint.PhotoPath')" />
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted">
-                                                No photo
-                                            </span>
-                                        }
-                                    </td>
-
-                                    <td>
-                                        @complaint.CreatedAt.ToString("dd MMM yyyy")
-                                    </td>
-
-                                    <td>
-
-                                        @if (complaint.Status == "Pending")
-                                        {
-                                            <span class="badge bg-warning text-dark">
-                                                Pending
-                                            </span>
-                                        }
-                                        else if (complaint.Status == "In Progress")
-                                        {
-                                            <span class="badge bg-primary">
-                                                In Progress
-                                            </span>
-                                        }
-                                        else if (complaint.Status == "Resolved")
-                                        {
-                                            <span class="badge bg-success">
-                                                Resolved
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-secondary">
-                                                @complaint.Status
-                                            </span>
-                                        }
-
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <i class="ri-time-line text-xl"></i>
             </div>
 
         </div>
-    }
+
+    </div>
+
+
+    <!-- In Progress -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    In Progress
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @progressCount
+                </p>
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <i class="ri-loader-4-line text-xl"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Resolved -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Resolved
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @resolvedCount
+                </p>
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="ri-checkbox-circle-line text-xl"></i>
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
+            <i class="ri-inbox-line text-2xl"></i>
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No complaints yet
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            You have not submitted any complaints yet.
+        </p>
+
+        <a asp-controller="Resident"
+           asp-action="CreateComplaint"
+           class="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white no-underline transition hover:bg-blue-700 hover:text-white">
+
+            <i class="ri-add-line"></i>
+            Create First Complaint
+
+        </a>
+
+    </div>
+}
+else
+{
+    <!-- Complaints Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+                <h2 class="mb-0 text-lg font-bold text-slate-900">
+                    Complaint History
+                </h2>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Track the progress of your submitted complaints.
+                </p>
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <i class="ri-history-line text-xl"></i>
+            </div>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[1000px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            ID
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Category
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Description
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Photo
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Date
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var complaint in Model)
+                    {
+                        <tr class="align-middle transition hover:bg-slate-50">
+
+                            <!-- ID -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-600">
+                                    #@complaint.ComplaintId
+                                </span>
+
+                            </td>
+
+
+                            <!-- Category -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
+                                    @complaint.Category
+                                </span>
+
+                            </td>
+
+
+                            <!-- Description -->
+                            <td class="px-6 py-4">
+
+                                <p class="mb-0 max-w-md text-sm leading-6 text-slate-600">
+                                    @complaint.Description
+                                </p>
+
+                            </td>
+
+
+                            <!-- Photo -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (!string.IsNullOrEmpty(complaint.PhotoPath))
+                                {
+                                    <button type="button"
+                                            onclick="openComplaintImage('@complaint.PhotoPath')"
+                                            class="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+
+                                        <img src="@complaint.PhotoPath"
+                                             alt="Complaint Photo"
+                                             class="h-14 w-20 object-cover transition duration-200 group-hover:scale-105" />
+
+                                        <div class="absolute inset-0 flex items-center justify-center bg-black/0 text-white opacity-0 transition group-hover:bg-black/30 group-hover:opacity-100">
+
+                                            <i class="ri-zoom-in-line text-xl"></i>
+
+                                        </div>
+
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 text-xs text-slate-400">
+
+                                        <i class="ri-image-line"></i>
+                                        No photo
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Date -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                    <i class="ri-calendar-line text-slate-400"></i>
+
+                                    @complaint.CreatedAt.ToString("dd MMM yyyy")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Status -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (complaint.Status == "Pending")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                                        Pending
+
+                                    </span>
+                                }
+                                else if (complaint.Status == "In Progress")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                                        In Progress
+
+                                    </span>
+                                }
+                                else if (complaint.Status == "Resolved")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        Resolved
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                                        @complaint.Status
+
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+                Showing
+                <span class="font-semibold text-slate-700">
+                    @Model.Count
+                </span>
+                complaint(s).
+            </p>
+
+        </div>
+
+    </div>
+}
+
+
 <!-- Complaint Image Modal -->
 <div id="complaintImageModal"
-     class="complaint-image-modal"
+     class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 p-6"
      onclick="closeComplaintImage()">
 
-    <span class="complaint-image-close">&times;</span>
+    <button type="button"
+            onclick="closeComplaintImage()"
+            class="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20">
+
+        <i class="ri-close-line"></i>
+
+    </button>
 
     <img id="complaintLargeImage"
-         class="complaint-large-image"
+         alt="Complaint Photo"
+         class="max-h-[90vh] max-w-[90vw] rounded-2xl object-contain shadow-2xl"
          onclick="event.stopPropagation();" />
 
 </div>
 
-<style>
 
-    .complaint-thumbnail {
-        width: 100px;
-        height: 70px;
-        object-fit: cover;
-        border-radius: 6px;
-        border: 1px solid #ddd;
-        cursor: pointer;
-        transition: transform 0.2s;
-    }
+@section Scripts {
 
-        .complaint-thumbnail:hover {
-            transform: scale(1.05);
+    <script>
+
+        function openComplaintImage(imagePath) {
+
+            const modal =
+                document.getElementById("complaintImageModal");
+
+            const image =
+                document.getElementById("complaintLargeImage");
+
+            image.src = imagePath;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            document.body.style.overflow = "hidden";
         }
 
-    .complaint-image-modal {
-        display: none;
-        position: fixed;
-        z-index: 9999;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.85);
-        align-items: center;
-        justify-content: center;
-        padding: 30px;
-    }
 
-    .complaint-large-image {
-        max-width: 90%;
-        max-height: 90vh;
-        object-fit: contain;
-        border-radius: 8px;
-    }
+        function closeComplaintImage() {
 
-    .complaint-image-close {
-        position: absolute;
-        top: 20px;
-        right: 35px;
-        color: white;
-        font-size: 40px;
-        font-weight: bold;
-        cursor: pointer;
-    }
+            const modal =
+                document.getElementById("complaintImageModal");
 
-</style>
+            const image =
+                document.getElementById("complaintLargeImage");
 
-<script>
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
 
-    function openComplaintImage(imagePath) {
+            image.src = "";
 
-        document.getElementById("complaintLargeImage").src = imagePath;
+            document.body.style.overflow = "";
+        }
 
-        document.getElementById("complaintImageModal").style.display = "flex";
-    }
 
-    function closeComplaintImage() {
+        document.addEventListener("keydown", function (event) {
 
-        document.getElementById("complaintImageModal").style.display = "none";
+            if (event.key === "Escape") {
+                closeComplaintImage();
+            }
 
-        document.getElementById("complaintLargeImage").src = "";
-    }
+        });
 
-</script>
+    </script>
+
+}

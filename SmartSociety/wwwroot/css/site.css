@@ -13,13 +13,10 @@ html {
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
-}
+
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
@@ -28,4 +25,35 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ========================================
+   SmartSociety Tailwind UI Compatibility
+   Prevent Bootstrap link styles from
+   overriding Tailwind dashboard components
+   ======================================== */
+
+.ss-dashboard a {
+    text-decoration: none;
+    color: inherit;
+}
+
+    .ss-dashboard a:hover {
+        text-decoration: none;
+    }
+
+/* Keep buttons from inheriting unwanted Bootstrap styles */
+.ss-dashboard button {
+    text-decoration: none;
 }

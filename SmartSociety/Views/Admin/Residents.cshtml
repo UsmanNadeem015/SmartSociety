@@ -2,116 +2,289 @@
 
 @{
     ViewData["Title"] = "Manage Residents";
+    Layout = "_AdminLayout";
 }
 
-<div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<!-- Page Heading -->
+<div class="mb-8">
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-            <h2>Manage Residents</h2>
-            <p class="text-muted">
-                View registered residents and their assigned flats.
+
+            <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600">
+                <i class="ri-group-line"></i>
+                Resident Management
+            </div>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                Manage Residents
+            </h2>
+
+            <p class="mt-2 text-slate-500">
+                View registered residents and manage their flat assignments.
             </p>
+
         </div>
 
-        <a asp-controller="Admin"
-           asp-action="Index"
-           class="btn btn-secondary">
-            Dashboard
-        </a>
 
-    </div>
+        <!-- Resident Count -->
+        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            No residents have been registered yet.
-        </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <i class="ri-group-line text-xl"></i>
+            </div>
 
-            <div class="card-body">
+            <div>
+                <p class="mb-0 text-xs text-slate-500">
+                    Total Residents
+                </p>
 
-                <div class="table-responsive">
-
-                    <table class="table table-bordered table-hover">
-
-                        <thead>
-                            <tr>
-                                <th>Resident</th>
-                                <th>Email</th>
-                                <th>Phone</th>
-                                <th>Flat</th>
-                                <th>Resident Type</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            @foreach (var resident in Model)
-                            {
-                                <tr>
-
-                                    <td>
-                                        @(resident.User?.UserName ?? "N/A")
-                                    </td>
-
-                                    <td>
-                                        @(resident.User?.Email ?? "N/A")
-                                    </td>
-
-                                    <td>
-                                        @(string.IsNullOrEmpty(resident.PhoneNumber)
-                                            ? "Not provided"
-                                            : resident.PhoneNumber)
-                                    </td>
-
-                                    <td>
-                                        @if (resident.Flat != null)
-                                        {
-                                            @resident.Flat.BlockName
-                                            @: -
-                                            @resident.Flat.FlatNumber
-                                        }
-                                        else
-                                        {
-                                            <span class="text-danger">
-                                                Not Assigned
-                                            </span>
-                                        }
-                                    </td>
-
-                                    <td>
-                                        @resident.ResidentType
-                                    </td>
-
-                                    <td>
-
-                                        <a asp-controller="Admin"
-                                           asp-action="AssignFlat"
-                                           asp-route-id="@resident.ResidentId"
-                                           class="btn btn-sm btn-primary">
-                                            Assign Flat
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+                <p class="mb-0 text-lg font-bold text-slate-900">
+                    @Model.Count()
+                </p>
             </div>
 
         </div>
-    }
+
+    </div>
 
 </div>
+
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <i class="ri-user-search-line text-2xl"></i>
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No residents found
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            No residents have been registered yet.
+        </p>
+
+    </div>
+}
+else
+{
+    <!-- Residents Table Card -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Table Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+
+                <h3 class="mb-0 text-lg font-bold text-slate-900">
+                    Registered Residents
+                </h3>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Resident accounts and assigned properties.
+                </p>
+
+            </div>
+
+            <div class="hidden h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500 sm:flex">
+                <i class="ri-list-check-2 text-xl"></i>
+            </div>
+
+        </div>
+
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="whitespace-nowrap px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Resident
+                        </th>
+
+                        <th class="whitespace-nowrap px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Email
+                        </th>
+
+                        <th class="whitespace-nowrap px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Phone
+                        </th>
+
+                        <th class="whitespace-nowrap px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Flat
+                        </th>
+
+                        <th class="whitespace-nowrap px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Type
+                        </th>
+
+                        <th class="whitespace-nowrap px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var resident in Model)
+                    {
+                        <tr class="transition hover:bg-slate-50">
+
+                            <!-- Resident -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-600">
+
+                                        <i class="ri-user-line"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <p class="mb-0 font-semibold text-slate-900">
+                                            @(resident.User?.UserName ?? "N/A")
+                                        </p>
+
+                                        <p class="mb-0 text-xs text-slate-400">
+                                            Resident #@resident.ResidentId
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Email -->
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+
+                                <div class="flex items-center gap-2">
+
+                                    <i class="ri-mail-line text-slate-400"></i>
+
+                                    @(resident.User?.Email ?? "N/A")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Phone -->
+                            <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+
+                                <div class="flex items-center gap-2">
+
+                                    <i class="ri-phone-line text-slate-400"></i>
+
+                                    @(string.IsNullOrEmpty(resident.PhoneNumber)
+                                        ? "Not provided"
+                                        : resident.PhoneNumber)
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Flat -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (resident.Flat != null)
+                                {
+                                    <div class="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-700">
+
+                                        <i class="ri-building-line"></i>
+
+                                        @resident.Flat.BlockName - @resident.Flat.FlatNumber
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="inline-flex items-center gap-2 rounded-lg bg-red-50 px-3 py-1.5 text-sm font-medium text-red-600">
+
+                                        <i class="ri-error-warning-line"></i>
+
+                                        Not Assigned
+
+                                    </div>
+                                }
+
+                            </td>
+
+
+                            <!-- Resident Type -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (resident.ResidentType == "Owner")
+                                {
+                                    <span class="inline-flex rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+                                        Owner
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                                        @resident.ResidentType
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Action -->
+                            <td class="whitespace-nowrap px-6 py-4 text-right">
+
+                                <a asp-controller="Admin"
+                                   asp-action="AssignFlat"
+                                   asp-route-id="@resident.ResidentId"
+                                   class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white no-underline transition hover:bg-blue-700 hover:text-white">
+
+                                    <i class="ri-home-gear-line"></i>
+
+                                    Assign Flat
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Bottom -->
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+                Showing
+                <span class="font-semibold text-slate-700">
+                    @Model.Count()
+                </span>
+                registered resident(s).
+            </p>
+
+        </div>
+
+    </div>
+}

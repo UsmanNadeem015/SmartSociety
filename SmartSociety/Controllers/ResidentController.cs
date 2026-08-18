@@ -16,7 +16,7 @@ namespace SmartSociety.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
-
+        
         public ResidentController(
             UserManager<ApplicationUser> userManager,
             ApplicationDbContext context)

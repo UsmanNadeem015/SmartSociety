@@ -2,173 +2,460 @@
 
 @{
     ViewData["Title"] = "Gate Logs";
+    Layout = "_GuardLayout";
+
+    var totalLogs = Model.Count();
+    var insideCount = Model.Count(l => l.Status == "Entered" && !l.ExitTime.HasValue);
+    var completedCount = Model.Count(l => l.ExitTime.HasValue);
 }
 
-<div class="container-fluid mt-4">
+<!-- Page Header -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-            <h2>Gate Logs</h2>
-            <p class="text-muted">
-                View visitor entry records.
+
+            <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                <i class="ri-door-open-line"></i>
+                Gate Management
+            </div>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                Gate Logs
+            </h2>
+
+            <p class="mt-2 text-slate-500">
+                View visitor entry and exit records.
             </p>
+
         </div>
 
         <a asp-controller="Guard"
            asp-action="Index"
-           class="btn btn-secondary">
-            Back to Dashboard
+           class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 no-underline transition hover:bg-slate-50 hover:text-slate-900">
+
+            <i class="ri-dashboard-line"></i>
+            Dashboard
+
         </a>
 
     </div>
 
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">
+</div>
+
+
+<!-- Messages -->
+@if (TempData["Success"] != null)
+{
+    <div class="mb-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+
+        <i class="ri-checkbox-circle-line mt-0.5 text-lg"></i>
+
+        <span>
             @TempData["Success"]
-        </div>
-    }
+        </span>
 
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger">
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+
+        <i class="ri-error-warning-line mt-0.5 text-lg"></i>
+
+        <span>
             @TempData["Error"]
+        </span>
+
+    </div>
+}
+
+
+<!-- Summary Cards -->
+<div class="mb-8 grid gap-4 sm:grid-cols-3">
+
+    <!-- Total -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Total Entries
+                </p>
+
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @totalLogs
+                </p>
+
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <i class="ri-file-list-3-line text-xl"></i>
+            </div>
+
         </div>
-    }
 
-    <div class="card shadow">
+    </div>
 
-        <div class="card-body">
 
-            @if (!Model.Any())
-            {
-                <div class="text-center p-4">
+    <!-- Currently Inside -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                    <h5>No Gate Logs</h5>
+        <div class="flex items-center justify-between">
 
-                    <p class="text-muted">
-                        No visitor entries have been recorded yet.
-                    </p>
+            <div>
 
-                </div>
-            }
-            else
-            {
-                <div class="table-responsive">
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Currently Inside
+                </p>
 
-                    <table class="table table-bordered table-hover">
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @insideCount
+                </p>
 
-                        <thead class="table-dark">
+            </div>
 
-                            <tr>
-                                <th>Visitor</th>
-                                <th>Phone</th>
-                                <th>Gate Pass</th>
-                                <th>Guard</th>
-                                <th>Entry Time</th>
-                                <th>Exit Time</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <i class="ri-login-box-line text-xl"></i>
+            </div>
 
-                        </thead>
+        </div>
 
-                        <tbody>
+    </div>
 
-                            @foreach (var log in Model)
-                            {
-                                <tr>
 
-                                    <td>
-                                        @log.Visitor?.VisitorName
-                                    </td>
+    <!-- Completed -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-                                    <td>
-                                        @log.Visitor?.Phone
-                                    </td>
+        <div class="flex items-center justify-between">
 
-                                    <td>
-                                        @log.Visitor?.GatePassCode
-                                    </td>
+            <div>
 
-                                    <td>
-                                        @log.Guard?.FullName
-                                    </td>
+                <p class="mb-0 text-sm font-medium text-slate-500">
+                    Completed
+                </p>
 
-                                    <td>
-                                        @log.EntryTime.ToString("dd MMM yyyy HH:mm")
-                                    </td>
+                <p class="mb-0 mt-2 text-3xl font-bold text-slate-900">
+                    @completedCount
+                </p>
 
-                                    <td>
-                                        @if (log.ExitTime.HasValue)
-                                        {
-                                            @log.ExitTime.Value.ToString("dd MMM yyyy HH:mm")
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted">
-                                                Still inside
-                                            </span>
-                                        }
-                                    </td>
+            </div>
 
-                                    <td>
-                                        @if (log.Status == "Entered")
-                                        {
-                                            <span class="badge bg-success">
-                                                Entered
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-secondary">
-                                                @log.Status
-                                            </span>
-                                        }
-                                    </td>
-
-                                    <td>
-
-                                        @if (log.Status == "Entered" && !log.ExitTime.HasValue)
-                                        {
-                                            <form asp-controller="Guard"
-                                                  asp-action="MarkExit"
-                                                  method="post">
-
-                                                @Html.AntiForgeryToken()
-
-                                                <input type="hidden"
-                                                       name="gateLogId"
-                                                       value="@log.GateLogId" />
-
-                                                <button type="submit"
-                                                        class="btn btn-warning btn-sm">
-                                                    Mark Exit
-                                                </button>
-
-                                            </form>
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted">
-                                                Completed
-                                            </span>
-                                        }
-
-                                    </td>
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            }
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                <i class="ri-checkbox-circle-line text-xl"></i>
+            </div>
 
         </div>
 
     </div>
 
 </div>
+
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <i class="ri-door-open-line text-2xl"></i>
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No Gate Logs
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            No visitor entries have been recorded yet.
+        </p>
+
+    </div>
+}
+else
+{
+    <!-- Table Card -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Card Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+
+                <h3 class="mb-0 text-lg font-bold text-slate-900">
+                    Visitor Activity
+                </h3>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Track visitor entry and exit activity at the gate.
+                </p>
+
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <i class="ri-shield-user-line text-xl"></i>
+            </div>
+
+        </div>
+
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[1100px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Visitor
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Phone
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Gate Pass
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Guard
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Entry Time
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Exit Time
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Status
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var log in Model)
+                    {
+                        <tr class="align-middle transition hover:bg-slate-50">
+
+                            <!-- Visitor -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                        <i class="ri-user-line"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <p class="mb-0 font-semibold text-slate-900">
+                                            @(log.Visitor?.VisitorName ?? "Unknown")
+                                        </p>
+
+                                        <p class="mb-0 mt-0.5 text-xs text-slate-400">
+                                            Visitor
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Phone -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                    <i class="ri-phone-line text-slate-400"></i>
+
+                                    @(log.Visitor?.Phone ?? "N/A")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Gate Pass -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex rounded-lg bg-indigo-50 px-3 py-1.5 font-mono text-xs font-bold tracking-wider text-indigo-700">
+                                    @(log.Visitor?.GatePassCode ?? "N/A")
+                                </span>
+
+                            </td>
+
+
+                            <!-- Guard -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+
+                                    <i class="ri-shield-user-line text-slate-400"></i>
+
+                                    @(log.Guard?.FullName ?? "N/A")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Entry -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                    <i class="ri-login-box-line text-emerald-500"></i>
+
+                                    @log.EntryTime.ToString("dd MMM yyyy HH:mm")
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Exit -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (log.ExitTime.HasValue)
+                                {
+                                    <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                        <i class="ri-logout-box-line text-slate-400"></i>
+
+                                        @log.ExitTime.Value.ToString("dd MMM yyyy HH:mm")
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 text-sm font-medium text-amber-600">
+
+                                        <span class="h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
+
+                                        Still inside
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Status -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (log.Status == "Entered")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+
+                                        Entered
+
+                                    </span>
+                                }
+                                else if (log.Status == "Exited")
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+
+                                        Exited
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+                                        @log.Status
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Action -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (log.Status == "Entered" && !log.ExitTime.HasValue)
+                                {
+                                    <form asp-controller="Guard"
+                                          asp-action="MarkExit"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="gateLogId"
+                                               value="@log.GateLogId" />
+
+                                        <button type="submit"
+                                                onclick="return confirm('Mark this visitor as exited?');"
+                                                class="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600">
+
+                                            <i class="ri-logout-box-r-line"></i>
+                                            Mark Exit
+
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+
+                                        <i class="ri-checkbox-circle-line"></i>
+                                        Completed
+
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+
+                Showing
+
+                <span class="font-semibold text-slate-700">
+                    @totalLogs
+                </span>
+
+                gate log(s).
+
+            </p>
+
+        </div>
+
+    </div>
+}

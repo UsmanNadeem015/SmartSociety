@@ -2,7 +2,778 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="min-h-[calc(100vh-72px)] w-full flex items-center">
+    <div class="w-full px-6 lg:px-16 xl:px-24">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+
+            <!-- Left side -->
+            <div>
+                <div class="badge badge-primary badge-outline mb-6">
+                    <i class="ri-sparkling-line"></i>
+                    Smart community management
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                    A smarter way to
+                    <span class="text-primary">
+                        manage your society.
+                    </span>
+                </h1>
+
+                <p class="text-lg text-base-content/70 mt-6 max-w-xl">
+                    SmartSociety brings residents, management, security,
+                    maintenance and community services together in one
+                    simple platform.
+                </p>
+
+                <div class="flex gap-4 mt-8">
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn btn-primary btn-lg">
+                        Get Started
+                        <i class="ri-arrow-right-line"></i>
+                    </a>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-ghost btn-lg">
+                        <i class="ri-login-box-line"></i>
+                        Sign In
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-6 mt-8 text-sm text-base-content/60">
+
+                    <span class="flex items-center gap-2">
+                        <i class="ri-shield-check-line text-success"></i>
+                        Secure access
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i class="ri-smartphone-line text-primary"></i>
+                        Responsive design
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i class="ri-community-line text-secondary"></i>
+                        Community focused
+                    </span>
+
+                </div>
+            </div>
+
+            <!-- Right side -->
+            <div class="flex justify-center lg:justify-end">
+
+                <div class="card bg-base-100 shadow-2xl border border-base-300 w-full max-w-xl">
+
+                    <div class="card-body">
+
+                        <div class="flex items-center gap-4 p-4 bg-base-200 rounded-xl">
+
+                            <div class="avatar placeholder">
+                                <div class="bg-primary text-primary-content rounded-xl w-12">
+                                    <i class="ri-building-4-line text-xl"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex-1">
+                                <h3 class="font-bold">
+                                    SmartSociety
+                                </h3>
+
+                                <p class="text-sm text-base-content/60">
+                                    Community dashboard
+                                </p>
+                            </div>
+
+                            <div class="w-3 h-3 bg-success rounded-full"></div>
+
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+
+                            <div class="stat bg-base-200 rounded-xl">
+                                <div class="stat-title">
+                                    Residents
+                                </div>
+
+                                <div class="stat-value text-3xl">
+                                    248
+                                </div>
+
+                                <div class="stat-desc text-success">
+                                    Community members
+                                </div>
+                            </div>
+
+                            <div class="stat bg-base-200 rounded-xl">
+                                <div class="stat-title">
+                                    Amenities
+                                </div>
+
+                                <div class="stat-value text-3xl">
+                                    12
+                                </div>
+
+                                <div class="stat-desc">
+                                    Available facilities
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-primary text-primary-content rounded-xl p-6 mt-4">
+
+                            <p class="text-sm opacity-80">
+                                Community activity
+                            </p>
+
+                            <h3 class="text-2xl font-bold mt-2">
+                                Everything in one place
+                            </h3>
+
+                            <progress class="progress progress-primary bg-primary-content/20 w-full mt-6"
+                                      value="75"
+                                      max="100">
+                            </progress>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about"
+         class="scroll-mt-24 bg-white">
+
+    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+
+        <div class="grid items-center gap-14 lg:grid-cols-2">
+
+            <!-- Left Content -->
+            <div>
+
+                <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+
+                    <i class="ri-information-line"></i>
+                    About SmartSociety
+
+                </div>
+
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Community management without the paperwork chaos.
+                </h2>
+
+                <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">
+
+                    SmartSociety is a centralized housing society management
+                    platform designed to connect residents, administrators,
+                    security guards and maintenance staff.
+
+                </p>
+
+                <p class="mt-4 max-w-xl leading-7 text-slate-500">
+
+                    From maintenance bills and visitor passes to complaints,
+                    amenities, emergency alerts and community polling,
+                    everything is managed through one connected system.
+
+                </p>
+
+                <div class="mt-8 grid gap-4 sm:grid-cols-2">
+
+                    <div class="flex items-start gap-3">
+
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                            <i class="ri-dashboard-line text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-slate-900">
+                                Centralized
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Manage society services from one platform.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-3">
+
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                            <i class="ri-shield-check-line text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-slate-900">
+                                Role Based
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Dedicated access for every user role.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Right Role Cards -->
+            <div class="grid gap-4 sm:grid-cols-2">
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+
+                    <i class="ri-user-community-line text-3xl text-blue-600"></i>
+
+                    <h3 class="mt-4 text-lg font-bold text-slate-900">
+                        Residents
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-6 text-slate-500">
+                        Bills, visitors, complaints, bookings, vehicles,
+                        polls and emergency information.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+
+                    <i class="ri-admin-line text-3xl text-violet-600"></i>
+
+                    <h3 class="mt-4 text-lg font-bold text-slate-900">
+                        Administration
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-6 text-slate-500">
+                        Manage residents, flats, staff, bills, notices
+                        and society operations.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+
+                    <i class="ri-shield-user-line text-3xl text-amber-600"></i>
+
+                    <h3 class="mt-4 text-lg font-bold text-slate-900">
+                        Security
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-6 text-slate-500">
+                        Verify visitor passes and manage digital
+                        gate entry and exit records.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+
+                    <i class="ri-tools-line text-3xl text-emerald-600"></i>
+
+                    <h3 class="mt-4 text-lg font-bold text-slate-900">
+                        Maintenance
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-6 text-slate-500">
+                        Receive assigned complaints and track
+                        their resolution status.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Features Section -->
+<section id="features"
+         class="scroll-mt-24 bg-slate-50">
+
+    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+
+        <!-- Heading -->
+        <div class="mx-auto max-w-2xl text-center">
+
+            <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+
+                <i class="ri-layout-grid-line"></i>
+                Core Features
+
+            </div>
+
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+
+                Everything your society needs,
+                <span class="text-blue-600">
+                    in one place.
+                </span>
+
+            </h2>
+
+            <p class="mt-4 text-lg leading-8 text-slate-600">
+
+                SmartSociety simplifies everyday community operations
+                for residents, management, security and maintenance staff.
+
+            </p>
+
+        </div>
+
+
+        <!-- Feature Cards -->
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+            <!-- Maintenance Bills -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+
+                    <i class="ri-bill-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Maintenance Billing
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    View maintenance bills, charge breakdowns,
+                    payment status and downloadable PDF receipts.
+                </p>
+
+            </div>
+
+
+            <!-- Visitors -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+
+                    <i class="ri-user-received-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Visitor Management
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Generate visitor passes, verify gate codes
+                    and maintain entry and exit records.
+                </p>
+
+            </div>
+
+
+            <!-- Complaints -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+
+                    <i class="ri-customer-service-2-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Complaint Helpdesk
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Submit complaints with photos, track status
+                    and connect directly with maintenance staff.
+                </p>
+
+            </div>
+
+
+            <!-- Amenities -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+
+                    <i class="ri-calendar-check-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Amenity Booking
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Check availability and reserve community
+                    amenities without overlapping bookings.
+                </p>
+
+            </div>
+
+
+            <!-- Notices / Polls -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600">
+
+                    <i class="ri-megaphone-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Notices & Polls
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Access society announcements and participate
+                    in digital community voting.
+                </p>
+
+            </div>
+
+
+            <!-- Emergency -->
+            <div class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+
+                    <i class="ri-alarm-warning-line text-2xl"></i>
+
+                </div>
+
+                <h3 class="mt-5 text-lg font-bold text-slate-900">
+                    Emergency Support
+                </h3>
+
+                <p class="mt-2 text-sm leading-6 text-slate-500">
+                    Access emergency contacts and receive
+                    urgent society alerts directly on the dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact + Sitemap Section -->
+<section id="contact"
+         class="scroll-mt-24 bg-white">
+
+    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+
+        <div class="grid gap-12 lg:grid-cols-2">
+
+            <!-- Contact -->
+            <div>
+
+                <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+
+                    <i class="ri-mail-line"></i>
+                    Contact
+
+                </div>
+
+                <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                    Need help with SmartSociety?
+                </h2>
+
+                <p class="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+                    Use the platform to connect with society management,
+                    access services and stay informed about your community.
+                </p>
+
+                <div class="mt-8 space-y-4">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                            <i class="ri-mail-line text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-slate-900">
+                                Email
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                admin@smartsociety.com
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                            <i class="ri-customer-service-2-line text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-slate-900">
+                                Resident Support
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Use the complaint and helpdesk portal after login.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                            <i class="ri-alarm-warning-line text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold text-slate-900">
+                                Emergencies
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Emergency contacts and alerts are available
+                                from the resident dashboard.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sitemap -->
+            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
+                        <i class="ri-node-tree text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">
+                            Sitemap
+                        </h2>
+
+                        <p class="text-sm text-slate-500">
+                            Main areas of the SmartSociety platform
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="mt-8 grid gap-6 sm:grid-cols-2">
+
+                    <!-- Public -->
+                    <div>
+
+                        <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
+                            Public
+                        </h3>
+
+                        <div class="space-y-2">
+
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="flex items-center gap-2 text-sm font-medium text-slate-700 no-underline hover:text-blue-600">
+
+                                <i class="ri-home-4-line"></i>
+                                Home
+
+                            </a>
+
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="flex items-center gap-2 text-sm font-medium text-slate-700 no-underline hover:text-blue-600">
+
+                                <i class="ri-login-box-line"></i>
+                                Login
+
+                            </a>
+
+                            <a asp-controller="Account"
+                               asp-action="Register"
+                               class="flex items-center gap-2 text-sm font-medium text-slate-700 no-underline hover:text-blue-600">
+
+                                <i class="ri-user-add-line"></i>
+                                Register
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Resident -->
+                    <div>
+
+                        <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
+                            Resident
+                        </h3>
+
+                        <div class="space-y-2 text-sm text-slate-600">
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-file-list-3-line"></i>
+                                Maintenance Bills
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-user-received-line"></i>
+                                Visitor Passes
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-customer-service-2-line"></i>
+                                Complaints
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-calendar-check-line"></i>
+                                Amenities
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Management -->
+                    <div>
+
+                        <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
+                            Management
+                        </h3>
+
+                        <div class="space-y-2 text-sm text-slate-600">
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-admin-line"></i>
+                                Admin Dashboard
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-tools-line"></i>
+                                Maintenance Staff
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-shield-user-line"></i>
+                                Security / Guard
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Community -->
+                    <div>
+
+                        <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">
+                            Community
+                        </h3>
+
+                        <div class="space-y-2 text-sm text-slate-600">
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-megaphone-line"></i>
+                                Notices
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-bar-chart-box-line"></i>
+                                Polls
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <i class="ri-alarm-warning-line"></i>
+                                Emergency Alerts
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Final CTA -->
+<section class="bg-slate-950">
+
+    <div class="mx-auto max-w-7xl px-6 py-16 text-center lg:px-8">
+
+        <div class="mx-auto max-w-2xl">
+
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                <i class="ri-community-line text-2xl"></i>
+            </div>
+
+            <h2 class="mt-6 text-3xl font-bold text-white sm:text-4xl">
+                Ready to manage your community smarter?
+            </h2>
+
+            <p class="mt-4 text-slate-400">
+                Access SmartSociety and manage community services from one connected platform.
+            </p>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white no-underline transition hover:bg-blue-700 hover:text-white">
+
+                    Create Account
+
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="rounded-xl border border-slate-700 px-6 py-3 text-sm font-semibold text-white no-underline transition hover:bg-slate-800 hover:text-white">
+
+                    Sign In
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

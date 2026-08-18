@@ -2,131 +2,322 @@
 
 @{
     ViewData["Title"] = "Visitors";
+    Layout = "_AdminLayout";
 }
 
-<div class="container mt-5">
+<!-- Page Heading -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+
         <div>
-            <h1>Visitors</h1>
-            <p class="text-muted">
-                View all registered visitors in the society.
+
+            <div class="inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">
+                <i class="ri-user-received-line"></i>
+                Visitor Management
+            </div>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                Visitors
+            </h2>
+
+            <p class="mt-2 text-slate-500">
+                View all registered visitors and their gate-pass status.
             </p>
+
         </div>
 
-        <a asp-controller="Admin"
-           asp-action="Index"
-           class="btn btn-secondary">
-            Dashboard
-        </a>
-    </div>
+        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            No visitors have been registered yet.
-        </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                <i class="ri-group-line text-xl"></i>
+            </div>
 
-            <div class="table-responsive">
+            <div>
+                <p class="mb-0 text-xs text-slate-500">
+                    Total Visitors
+                </p>
 
-                <table class="table table-bordered table-hover mb-0">
-
-                    <thead class="table-light">
-                        <tr>
-                            <th>Visitor</th>
-                            <th>Phone</th>
-                            <th>Vehicle</th>
-                            <th>Flat</th>
-                            <th>Gate Pass</th>
-                            <th>Valid From</th>
-                            <th>Valid Until</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @foreach (var visitor in Model)
-                        {
-                            <tr>
-
-                                <td>
-                                    @visitor.VisitorName
-                                </td>
-
-                                <td>
-                                    @visitor.Phone
-                                </td>
-
-                                <td>
-                                    @(string.IsNullOrWhiteSpace(visitor.VehicleNumber)
-                                        ? "N/A"
-                                        : visitor.VehicleNumber)
-                                </td>
-
-                                <td>
-                                    @if (visitor.Flat != null)
-                                    {
-                                        <span>
-                                            @visitor.Flat.BlockName -
-                                            @visitor.Flat.FlatNumber
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span>N/A</span>
-                                    }
-                                </td>
-
-                                <td>
-                                    <strong>
-                                        @visitor.GatePassCode
-                                    </strong>
-                                </td>
-
-                                <td>
-                                    @visitor.ValidFrom.ToString("dd MMM yyyy HH:mm")
-                                </td>
-
-                                <td>
-                                    @visitor.ValidUntil.ToString("dd MMM yyyy HH:mm")
-                                </td>
-
-                                <td>
-                                    @if (visitor.IsUsed)
-                                    {
-                                        <span class="badge bg-secondary">
-                                            Used
-                                        </span>
-                                    }
-                                    else if (DateTime.Now > visitor.ValidUntil)
-                                    {
-                                        <span class="badge bg-danger">
-                                            Expired
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-success">
-                                            Active
-                                        </span>
-                                    }
-                                </td>
-
-                            </tr>
-                        }
-
-                    </tbody>
-
-                </table>
-
+                <p class="mb-0 text-lg font-bold text-slate-900">
+                    @Model.Count()
+                </p>
             </div>
 
         </div>
-    }
+
+    </div>
 
 </div>
+
+
+@if (!Model.Any())
+{
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+            <i class="ri-user-search-line text-2xl"></i>
+        </div>
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No visitors found
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            No visitors have been registered yet.
+        </p>
+
+    </div>
+}
+else
+{
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+            <div>
+
+                <h3 class="mb-0 text-lg font-bold text-slate-900">
+                    Registered Visitors
+                </h3>
+
+                <p class="mb-0 mt-1 text-sm text-slate-500">
+                    Visitor details, validity windows and gate-pass status.
+                </p>
+
+            </div>
+
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                <i class="ri-list-check-2 text-xl"></i>
+            </div>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[1150px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Visitor
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Phone
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Vehicle
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Flat
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Gate Pass
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Valid From
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Valid Until
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var visitor in Model)
+                    {
+                        <tr class="transition hover:bg-slate-50">
+
+                            <!-- Visitor -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-violet-600">
+                                        <i class="ri-user-line"></i>
+                                    </div>
+
+                                    <div>
+                                        <p class="mb-0 font-semibold text-slate-900">
+                                            @visitor.VisitorName
+                                        </p>
+
+                                        <p class="mb-0 text-xs text-slate-400">
+                                            Visitor
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Phone -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+                                    <i class="ri-phone-line text-slate-400"></i>
+                                    @visitor.Phone
+                                </div>
+
+                            </td>
+
+
+                            <!-- Vehicle -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (string.IsNullOrWhiteSpace(visitor.VehicleNumber))
+                                {
+                                    <span class="text-sm text-slate-400">
+                                        N/A
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex rounded-lg bg-slate-900 px-3 py-1.5 font-mono text-xs font-semibold tracking-wide text-white">
+                                        @visitor.VehicleNumber
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Flat -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (visitor.Flat != null)
+                                {
+                                    <span class="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700">
+
+                                        <i class="ri-building-line"></i>
+
+                                        @visitor.Flat.BlockName - @visitor.Flat.FlatNumber
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-sm text-slate-400">
+                                        N/A
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- Gate Pass -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex items-center gap-2 rounded-lg bg-violet-50 px-3 py-1.5 font-mono text-sm font-bold tracking-wider text-violet-700">
+
+                                    <i class="ri-key-2-line"></i>
+
+                                    @visitor.GatePassCode
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Valid From -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="text-sm text-slate-600">
+                                    @visitor.ValidFrom.ToString("dd MMM yyyy")
+                                </div>
+
+                                <div class="text-xs text-slate-400">
+                                    @visitor.ValidFrom.ToString("hh:mm tt")
+                                </div>
+
+                            </td>
+
+
+                            <!-- Valid Until -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="text-sm text-slate-600">
+                                    @visitor.ValidUntil.ToString("dd MMM yyyy")
+                                </div>
+
+                                <div class="text-xs text-slate-400">
+                                    @visitor.ValidUntil.ToString("hh:mm tt")
+                                </div>
+
+                            </td>
+
+
+                            <!-- Status -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                @if (visitor.IsUsed)
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                                        Used
+
+                                    </span>
+                                }
+                                else if (DateTime.Now > visitor.ValidUntil)
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                                        Expired
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        Active
+
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
+
+            <p class="mb-0 text-sm text-slate-500">
+                Showing
+                <span class="font-semibold text-slate-700">
+                    @Model.Count()
+                </span>
+                visitor record(s).
+            </p>
+
+        </div>
+
+    </div>
+}

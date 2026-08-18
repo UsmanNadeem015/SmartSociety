@@ -2,61 +2,134 @@
 
 @{
     ViewData["Title"] = "Society Notices";
+    Layout = "_ResidentLayout";
 }
 
-<div class="container mt-4">
+<!-- Page Header -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-700">
 
-        <div>
-            <h2>Society Notices</h2>
-
-            <p class="text-muted">
-                View the latest announcements from SmartSociety.
-            </p>
-        </div>
-
-        <a asp-controller="Resident"
-           asp-action="Index"
-           class="btn btn-secondary">
-            Dashboard
-        </a>
+        <i class="ri-megaphone-line"></i>
+        Notices
 
     </div>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            There are currently no published notices.
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+        Society Notices
+    </h1>
+
+    <p class="mt-2 text-slate-500">
+        View the latest announcements from SmartSociety.
+    </p>
+
+</div>
+
+
+@if (!Model.Any())
+{
+    <!-- Empty State -->
+    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+
+            <i class="ri-megaphone-line text-2xl"></i>
+
         </div>
-    }
-    else
-    {
-        foreach (var notice in Model)
+
+        <h3 class="mt-4 text-lg font-bold text-slate-900">
+            No published notices
+        </h3>
+
+        <p class="mt-2 text-sm text-slate-500">
+            There are currently no published notices.
+        </p>
+
+    </div>
+}
+else
+{
+    <!-- Notice Count -->
+    <div class="mb-6 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+
+        <div class="flex items-center gap-2 text-sm text-slate-500">
+
+            <i class="ri-notification-3-line text-purple-500"></i>
+
+            <span>
+                <span class="font-semibold text-slate-700">
+                    @Model.Count
+                </span>
+                published notice(s).
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Notices -->
+    <div class="space-y-5">
+
+        @foreach (var notice in Model)
         {
-            <div class="card shadow-sm mb-3">
+            <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:border-purple-200 hover:shadow-md">
 
-                <div class="card-body">
+                <!-- Notice Header -->
+                <div class="border-b border-slate-100 px-6 py-5 sm:px-8">
 
-                    <h4 class="card-title">
-                        @notice.Title
-                    </h4>
+                    <div class="flex items-start gap-4">
 
-                    <p class="text-muted">
-                        Posted on
-                        @notice.CreatedAt.ToString("dd MMM yyyy")
-                    </p>
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
 
-                    <hr />
+                            <i class="ri-megaphone-line text-xl"></i>
 
-                    <p class="card-text">
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+
+                                <h2 class="mb-0 text-lg font-bold text-slate-900">
+                                    @notice.Title
+                                </h2>
+
+                                <span class="inline-flex self-start items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+
+                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                    Published
+
+                                </span>
+
+                            </div>
+
+                            <p class="mb-0 mt-2 flex items-center gap-2 text-xs text-slate-400">
+
+                                <i class="ri-calendar-line"></i>
+
+                                Posted on
+                                @notice.CreatedAt.ToString("dd MMM yyyy")
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Notice Content -->
+                <div class="px-6 py-6 sm:px-8">
+
+                    <p class="mb-0 whitespace-pre-line text-sm leading-7 text-slate-600">
                         @notice.Description
                     </p>
 
                 </div>
 
-            </div>
+            </article>
         }
-    }
 
-</div>
+    </div>
+}

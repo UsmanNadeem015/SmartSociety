@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Poll Results";
+    Layout = "_AdminLayout";
 
     var votes = ViewBag.Votes
         as List<SmartSociety.Models.PollVote>
@@ -16,147 +17,276 @@
     var totalVotes = votes.Count;
 }
 
-<div class="container mt-4">
+<!-- Page Heading -->
+<div class="mb-8">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 
         <div>
-            <h2>Poll Results</h2>
 
-            <p class="text-muted">
+            <div class="inline-flex items-center gap-2 rounded-full bg-fuchsia-50 px-3 py-1.5 text-xs font-semibold text-fuchsia-700">
+                <i class="ri-bar-chart-line"></i>
+                Poll Analytics
+            </div>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+                Poll Results
+            </h2>
+
+            <p class="mt-2 max-w-2xl text-slate-500">
                 @Model.Question
             </p>
+
         </div>
 
-        <div>
-            <a asp-controller="Admin"
-               asp-action="Polls"
-               class="btn btn-secondary">
-                Back to Polls
-            </a>
+        <a asp-controller="Admin"
+           asp-action="Polls"
+           class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 no-underline transition hover:bg-slate-50 hover:text-slate-900">
 
-            <a asp-controller="Admin"
-               asp-action="Index"
-               class="btn btn-primary">
-                Dashboard
-            </a>
+            <i class="ri-arrow-left-line"></i>
+            Back to Polls
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Total Votes Summary -->
+<div class="mb-8 rounded-2xl border border-fuchsia-100 bg-fuchsia-50/60 p-6 shadow-sm">
+
+    <div class="flex items-center justify-between gap-6">
+
+        <div>
+
+            <p class="mb-0 text-sm font-semibold text-fuchsia-700">
+                Total Votes
+            </p>
+
+            <p class="mb-0 mt-2 text-4xl font-bold text-fuchsia-950">
+                @totalVotes
+            </p>
+
+            <p class="mb-0 mt-1 text-sm text-fuchsia-700/70">
+                Resident responses recorded for this poll.
+            </p>
+
+        </div>
+
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-fuchsia-100 text-fuchsia-600">
+            <i class="ri-user-voice-line text-2xl"></i>
         </div>
 
     </div>
 
-    <div class="row">
+</div>
 
-        @foreach (var option in options)
-        {
-            var count = votes.Count(v => v.SelectedOption == option);
 
-            var percentage = totalVotes > 0
-                ? (count * 100.0 / totalVotes)
-                : 0;
+<!-- Option Results -->
+<div class="grid gap-5 md:grid-cols-2">
 
-            <div class="col-md-6 mb-3">
+    @foreach (var option in options)
+    {
+        var count = votes.Count(v => v.SelectedOption == option);
 
-                <div class="card shadow-sm">
+        var percentage = totalVotes > 0
+            ? (count * 100.0 / totalVotes)
+            : 0;
 
-                    <div class="card-body">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-                        <h5>
-                            @option
-                        </h5>
+            <div class="flex items-start justify-between gap-4">
 
-                        <h3>
-                            @count vote(s)
-                        </h3>
+                <div>
 
-                        <div class="progress mt-3">
+                    <p class="mb-0 text-sm font-semibold text-slate-500">
+                        Option
+                    </p>
 
-                            <div class="progress-bar"
-                                 role="progressbar"
-                                 style="width: @percentage%">
-                                @percentage.ToString("0.##")%
-                            </div>
+                    <h3 class="mb-0 mt-1 text-xl font-bold text-slate-900">
+                        @option
+                    </h3>
 
-                        </div>
+                </div>
 
+                <div class="rounded-xl bg-slate-100 px-3 py-2 text-right">
+
+                    <p class="mb-0 text-lg font-bold text-slate-900">
+                        @count
+                    </p>
+
+                    <p class="mb-0 text-xs text-slate-500">
+                        vote(s)
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-6">
+
+                <div class="mb-2 flex items-center justify-between">
+
+                    <span class="text-xs font-medium text-slate-500">
+                        Vote share
+                    </span>
+
+                    <span class="text-sm font-bold text-fuchsia-700">
+                        @percentage.ToString("0.##")%
+                    </span>
+
+                </div>
+
+                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+
+                    <div class="h-full rounded-full bg-fuchsia-600 transition-all duration-500"
+                         style="width: @percentage%">
                     </div>
 
                 </div>
 
             </div>
-        }
 
-    </div>
+        </div>
+    }
 
-    <div class="card shadow-sm mt-3">
+</div>
 
-        <div class="card-body">
 
-            <h5>Total Votes</h5>
+<!-- Voters -->
+<div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
 
-            <h3>
-                @totalVotes
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+        <div>
+
+            <h3 class="mb-0 text-lg font-bold text-slate-900">
+                Voters
             </h3>
 
+            <p class="mb-0 mt-1 text-sm text-slate-500">
+                Residents who participated in this poll.
+            </p>
+
+        </div>
+
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+            <i class="ri-group-line text-xl"></i>
         </div>
 
     </div>
 
-    <div class="card shadow-sm mt-4">
 
-        <div class="card-body">
+    @if (!votes.Any())
+    {
+        <div class="px-6 py-14 text-center">
 
-            <h5>Voters</h5>
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                <i class="ri-user-unfollow-line text-xl"></i>
+            </div>
 
-            @if (!votes.Any())
-            {
-                <p class="text-muted">
-                    No residents have voted yet.
-                </p>
-            }
-            else
-            {
-                <div class="table-responsive">
+            <h4 class="mt-4 font-bold text-slate-900">
+                No votes yet
+            </h4>
 
-                    <table class="table table-bordered">
-
-                        <thead>
-                            <tr>
-                                <th>Resident</th>
-                                <th>Selected Option</th>
-                                <th>Voted At</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            @foreach (var vote in votes)
-                            {
-                                <tr>
-
-                                    <td>
-                                        @vote.Resident?.User?.FullName
-                                    </td>
-
-                                    <td>
-                                        @vote.SelectedOption
-                                    </td>
-
-                                    <td>
-                                        @vote.VotedAt.ToString("dd MMM yyyy hh:mm tt")
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            }
+            <p class="mt-2 text-sm text-slate-500">
+                No residents have voted in this poll yet.
+            </p>
 
         </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
 
-    </div>
+            <table class="w-full min-w-[700px]">
+
+                <thead class="bg-slate-50">
+
+                    <tr class="border-b border-slate-200">
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Resident
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Selected Option
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Voted At
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach (var vote in votes)
+                    {
+                        <tr class="transition hover:bg-slate-50">
+
+                            <!-- Resident -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                                        <i class="ri-user-line"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <p class="mb-0 font-semibold text-slate-900">
+                                            @(vote.Resident?.User?.FullName ?? "Unknown")
+                                        </p>
+
+                                        <p class="mb-0 text-xs text-slate-400">
+                                            Resident
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Selected Option -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <span class="inline-flex rounded-full bg-fuchsia-50 px-3 py-1 text-xs font-semibold text-fuchsia-700">
+                                    @vote.SelectedOption
+                                </span>
+
+                            </td>
+
+
+                            <!-- Date -->
+                            <td class="whitespace-nowrap px-6 py-4">
+
+                                <div class="flex items-center gap-2 text-sm text-slate-600">
+
+                                    <i class="ri-time-line text-slate-400"></i>
+
+                                    @vote.VotedAt.ToString("dd MMM yyyy hh:mm tt")
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
 
 </div>
